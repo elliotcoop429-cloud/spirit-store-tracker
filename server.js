@@ -111,10 +111,18 @@ const server = http.createServer((req, res) => {
           res.end(JSON.stringify({ error: 'Invalid state payload' }));
           return;
         }
-        state = {
-          ...parsed.state,
-          updatedAt: Date.now()
-        };
+        const incoming = parsed.state;
+        state = parsed.reset
+          ? { ...incoming, updatedAt: Date.now() }
+          : {
+              ...state,
+              ...incoming,
+              students: {
+                ...(state.students || {}),
+                ...(incoming.students || {})
+              },
+              updatedAt: Date.now()
+            };
         saveState(state);
         broadcastState(parsed.clientId || null);
         res.writeHead(200, { 'Content-Type': 'application/json' });

@@ -13,6 +13,8 @@ const LOCAL_STORAGE_KEY = 'spirit_store_tracker_state_v3';
 const ROLE_STORAGE_KEY = 'spirit_store_role_v2';
 const UNLOCKED_STORAGE_KEY = 'spirit_store_parent_unlocked_v1';
 const LINKED_STUDENTS_KEY = 'spirit_store_linked_students_v1';
+const MY_STUDENTS_KEY = 'spirit_store_my_students_v1';
+const ACTIVE_STUDENT_KEY = 'spirit_store_active_student_v1';
 const SETUP_DONE_KEY = 'spirit_store_setup_done_v1';
 
 const CLIENT_ID = 'client-' + Math.random().toString(36).slice(2, 10);
@@ -46,6 +48,14 @@ let linkedStudentIds = (() => {
     return [];
   }
 })();
+let myStudentIds = (() => {
+  try {
+    return JSON.parse(localStorage.getItem(MY_STUDENTS_KEY) || '[]');
+  } catch {
+    return [];
+  }
+})();
+let myActiveStudentId = localStorage.getItem(ACTIVE_STUDENT_KEY) || null;
 let selectedParentStudentId = null;
 let serverAvailable = false;
 let lastNotifiedLevel = {};
@@ -354,8 +364,12 @@ function hideShareCode() {
   unhideCountdownBar.style.width = '100%';
 }
 
+function getActiveStudent() {
+  return myActiveStudentId ? appState?.students?.[myActiveStudentId] || null : null;
+}
+
 function revealShareCodeFor10s() {
-  const student = appState?.students?.[appState.activeStudentId];
+  const student = getActiveStudent();
   if (!student) return;
 
   if (codeRevealTimer) {
@@ -489,7 +503,7 @@ notifBtn.addEventListener('click', async () => {
 });
 
 // Sync & Persistence
-async function pushState(nextState) {
+async function pushState(nextState, reset = false) {
   appState = { ...nextState, updatedAt: Date.now() };
   localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
   if (bc) {
@@ -502,7 +516,7 @@ async function pushState(nextState) {
       await fetch('/api/state', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ state: appState, clientId: CLIENT_ID })
+        body: JSON.stringify({ state: appState, clientId: CLIENT_ID, reset })
       });
     } catch (err) {
       console.warn('Server sync failed, saved locally:', err);
@@ -514,13 +528,13 @@ function handleIncomingState(incoming, sourceClientId, viaLabel) {
   if (!incoming || !incoming.students) return;
   if (sourceClientId === CLIENT_ID) return;
 
-  const prevStudent = appState?.students?.[appState.activeStudentId];
+  const prevStudent = getActiveStudent();
   appState = incoming;
   localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
   render();
 
   if (currentRole === 'student') {
-    const active = appState.students[appState.activeStudentId];
+    const active = getActiveStudent();
     if (active && prevStudent) {
       if (active.dailyBudget !== prevStudent.dailyBudget || active.monthlyBudget !== prevStudent.monthlyBudget) {
         showToast(
@@ -638,6 +652,8 @@ sidebarClearStorageBtn.addEventListener('click', () => {
       localStorage.removeItem(ROLE_STORAGE_KEY);
       localStorage.removeItem(UNLOCKED_STORAGE_KEY);
       localStorage.removeItem(LINKED_STUDENTS_KEY);
+      localStorage.removeItem(MY_STUDENTS_KEY);
+      localStorage.removeItem(ACTIVE_STUDENT_KEY);
       localStorage.removeItem(SETUP_DONE_KEY);
       localStorage.removeItem(THEME_STORAGE_KEY);
       setupDone = false;
@@ -645,10 +661,12 @@ sidebarClearStorageBtn.addEventListener('click', () => {
       currentRole = 'student';
       parentUnlocked = false;
       linkedStudentIds = [];
+      myStudentIds = [];
+      myActiveStudentId = null;
       selectedParentStudentId = null;
       selectedCalendarDayKey = null;
       applyTheme('drippy');
-      pushState(JSON.parse(JSON.stringify(DEFAULT_FALLBACK_STATE)));
+      pushState(JSON.parse(JSON.stringify(DEFAULT_FALLBACK_STATE)), true);
       showToast('Storage Cleared', 'App reset to a fresh start.', 'success');
     }
   );
@@ -758,9 +776,15 @@ function createStudentProfile(name, grade, dailyBudget, monthlyBudget) {
     purchases: []
   };
 
+  if (!myStudentIds.includes(id)) {
+    myStudentIds.push(id);
+    localStorage.setItem(MY_STUDENTS_KEY, JSON.stringify(myStudentIds));
+  }
+  myActiveStudentId = id;
+  localStorage.setItem(ACTIVE_STUDENT_KEY, id);
+
   pushState({
     ...appState,
-    activeStudentId: id,
     students: {
       ...appState.students,
       [id]: newStudent
@@ -810,14 +834,13 @@ studentNewProfileBtn.addEventListener('click', () => {
 
 studentActiveSelect.addEventListener('change', () => {
   hideShareCode();
-  pushState({
-    ...appState,
-    activeStudentId: studentActiveSelect.value
-  });
+  myActiveStudentId = studentActiveSelect.value;
+  localStorage.setItem(ACTIVE_STUDENT_KEY, myActiveStudentId);
+  renderStudentView();
 });
 
 function addPurchase(name, price, category = 'Custom') {
-  const student = appState.students[appState.activeStudentId];
+  const student = getActiveStudent();
   if (!student) return;
   if (student.frozen) {
     showToast('Spending Frozen', 'A parent paused your Spirit Store spending.', 'warn');
@@ -1092,7 +1115,7 @@ historyRangeSelect.addEventListener('change', () => {
 });
 
 exportCsvBtn.addEventListener('click', () => {
-  const student = appState?.students?.[appState.activeStudentId];
+  const student = getActiveStudent();
   if (!student) return;
   const purchases = student.purchases || [];
   if (purchases.length === 0) {
@@ -1367,15 +1390,18 @@ function updateGauge(remEl, spentEl, limitEl, barEl, ringEl, pctEl, bucket) {
 }
 
 function renderStudentView() {
-  const students = Object.values(appState.students || {});
+  myStudentIds = myStudentIds.filter((id) => Boolean(appState.students?.[id]));
+  localStorage.setItem(MY_STUDENTS_KEY, JSON.stringify(myStudentIds));
+  const students = myStudentIds.map((id) => appState.students[id]).filter(Boolean);
   const hasStudents = students.length > 0;
 
   studentEmptyOnboarding.classList.toggle('hidden', hasStudents);
   studentDashboard.classList.toggle('hidden', !hasStudents);
   if (!hasStudents) return;
 
-  if (!appState.students[appState.activeStudentId]) {
-    appState.activeStudentId = students[0].id;
+  if (!myActiveStudentId || !myStudentIds.includes(myActiveStudentId) || !appState.students[myActiveStudentId]) {
+    myActiveStudentId = students[0].id;
+    localStorage.setItem(ACTIVE_STUDENT_KEY, myActiveStudentId);
   }
 
   studentActiveSelect.innerHTML = '';
@@ -1383,11 +1409,11 @@ function renderStudentView() {
     const opt = document.createElement('option');
     opt.value = s.id;
     opt.textContent = `${s.name} (${s.grade})`;
-    if (s.id === appState.activeStudentId) opt.selected = true;
+    if (s.id === myActiveStudentId) opt.selected = true;
     studentActiveSelect.appendChild(opt);
   });
 
-  const student = appState.students[appState.activeStudentId];
+  const student = getActiveStudent();
   if (!student) return;
 
   if (codeRevealSecondsLeft > 0) {
@@ -1653,7 +1679,7 @@ function removeSuggestion(id) {
 
 studentSuggestionForm.addEventListener('submit', (e) => {
   e.preventDefault();
-  const activeStu = appState?.students?.[appState.activeStudentId];
+  const activeStu = getActiveStudent();
   const author = activeStu ? `${activeStu.name} (Kid)` : 'Kid / Student';
   addSuggestion(studentSuggestionInput.value, author);
   studentSuggestionInput.value = '';
