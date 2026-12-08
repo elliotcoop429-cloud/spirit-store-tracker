@@ -1,0 +1,17 @@
+{
+  "name": "Spirit Store Tracker",
+  "short_name": "Spirit Store",
+  "description": "Track Spirit Store purchases, daily & monthly budgets, and live parent controls.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07070e",
+  "theme_color": "#8b5cf6",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

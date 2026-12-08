@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#8b5cf6" />
+  <title>Spirit Store Tracker</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <!-- Miami Vice Synthwave Sunset + Ocean Waves -->
+  <div class="miami-scene" aria-hidden="true">
+    <div class="miami-sun"></div>
+    <svg class="miami-waves" viewBox="0 0 1440 260" preserveAspectRatio="none">
+      <path class="wave-back" d="M0,120 C240,60 420,180 720,120 C1020,60 1200,170 1440,110 L1440,260 L0,260 Z" />
+      <path class="wave-mid" d="M0,155 C260,210 480,100 760,155 C1040,210 1240,115 1440,160 L1440,260 L0,260 Z" />
+      <path class="wave-front" d="M0,195 C300,150 540,235 840,190 C1120,145 1280,220 1440,195 L1440,260 L0,260 Z" />
+    </svg>
+  </div>
+
+  <!-- Sakura Anime Flowers & Drifting Petals -->
+  <div class="sakura-scene" aria-hidden="true">
+    <svg class="sakura-flower fl-1" viewBox="0 0 100 100">
+      <g fill="#f472b6" stroke="#be185d" stroke-width="2">
+        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(0 50 50)" />
+        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(72 50 50)" />
+        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(144 50 50)" />
+        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(216 50 50)" />
+        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(288 50 50)" />
+      </g>
+      <circle cx="50" cy="50" r="7" fill="#fde047" />
+    </svg>
+    <svg class="sakura-flower fl-2" viewBox="0 0 100 100">
+      <g fill="#f9a8d4" stroke="#db2777" stroke-width="2">
+        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(0 50 50)" />
+        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(72 50 50)" />
+        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(144 50 50)" />
+        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(216 50 50)" />
+        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(288 50 50)" />
+      </g>
+      <circle cx="50" cy="50" r="7" fill="#fde047" />
+    </svg>
+    <svg class="sakura-flower fl-3" viewBox="0 0 100 100">
+      <g fill="#f472b6" stroke="#be185d" stroke-width="2">
+        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(0 50 50)" />
+        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(72 50 50)" />
+        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(144 50 50)" />
+        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(216 50 50)" />
+        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(288 50 50)" />
+      </g>
+      <circle cx="50" cy="50" r="7" fill="#fde047" />
+    </svg>
+    <svg class="sakura-flower fl-4" viewBox="0 0 100 100">
+      <g fill="#fbcfe8" stroke="#db2777" stroke-width="2">
+        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(0 50 50)" />
+        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(72 50 50)" />
+        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(144 50 50)" />
+        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(216 50 50)" />
+        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(288 50 50)" />
+      </g>
+      <circle cx="50" cy="50" r="7" fill="#fde047" />
+    </svg>
+    <span class="petal p1">🌸</span>
+    <span class="petal p2">🌸</span>
+    <span class="petal p3">🌸</span>
+    <span class="petal p4">💮</span>
+    <span class="petal p5">🌸</span>
+    <span class="petal p6">🌸</span>
+    <span class="petal p7">💮</span>
+    <span class="petal p8">🌸</span>
+    <span class="petal p9">🌸</span>
+    <span class="petal p10">🌸</span>
+  </div>
+
+  <!-- Frostbite Ice: Frozen Pine Forest + Frequent Snowflakes -->
+  <div class="frost-scene" aria-hidden="true">
+    <svg class="frost-forest" viewBox="0 0 1440 280" preserveAspectRatio="none">
+      <!-- Back snowy hills -->
+      <path fill="rgba(186, 230, 253, 0.7)" d="M0,190 Q360,120 720,175 T1440,165 L1440,280 L0,280 Z" />
+      <!-- Back pine trees -->
+      <g fill="#7dd3fc">
+        <polygon points="80,220 115,120 150,220" />
+        <polygon points="210,230 250,105 290,230" />
+        <polygon points="360,225 395,130 430,225" />
+        <polygon points="540,235 585,95 630,235" />
+        <polygon points="730,220 770,115 810,220" />
+        <polygon points="920,230 960,100 1000,230" />
+        <polygon points="1110,225 1150,125 1190,225" />
+        <polygon points="1290,235 1335,105 1380,235" />
+      </g>
+      <!-- Front frosted pine trees -->
+      <g fill="#0284c7" opacity="0.55">
+        <polygon points="20,280 70,135 120,280" />
+        <polygon points="150,280 195,155 240,280" />
+        <polygon points="440,280 495,125 550,280" />
+        <polygon points="650,280 700,150 750,280" />
+        <polygon points="830,280 885,120 940,280" />
+        <polygon points="1030,280 1080,145 1130,280" />
+        <polygon points="1210,280 1265,130 1320,280" />
+        <polygon points="1360,280 1410,150 1460,280" />
+      </g>
+      <!-- Snow ground -->
+      <path fill="#f0f9ff" d="M0,250 Q360,230 720,252 T1440,245 L1440,280 L0,280 Z" />
+    </svg>
+    <span class="snowflake s1">❄️</span>
+    <span class="snowflake s2">✻</span>
+    <span class="snowflake s3">❄️</span>
+    <span class="snowflake s4">❅</span>
+    <span class="snowflake s5">❄️</span>
+    <span class="snowflake s6">✻</span>
+    <span class="snowflake s7">❄️</span>
+    <span class="snowflake s8">❅</span>
+    <span class="snowflake s9">✻</span>
+    <span class="snowflake s10">❄️</span>
+    <span class="snowflake s11">❅</span>
+    <span class="snowflake s12">❄️</span>
+    <span class="snowflake s13">✻</span>
+    <span class="snowflake s14">❄️</span>
+  </div>
+
+  <!-- Midnight Car: Slow-Motion Highway Cruise + Tail-light Trails -->
+  <div class="car-scene" aria-hidden="true">
+    <div class="car-streak st1"></div>
+    <div class="car-streak st2"></div>
+    <div class="car-streak st3"></div>
+    <div class="car-road">
+      <div class="car-road-lines"></div>
+    </div>
+    <div class="cruising-car c1">🏎️</div>
+    <div class="cruising-car c2">🚗</div>
+  </div>
+
+  <!-- Warzone Ops: Slow-Motion Radar Sweep + Floating Embers -->
+  <div class="war-scene" aria-hidden="true">
+    <div class="war-radar">
+      <div class="war-radar-sweep"></div>
+    </div>
+    <span class="war-ember e1">✦</span>
+    <span class="war-ember e2">•</span>
+    <span class="war-ember e3">✦</span>
+    <span class="war-ember e4">•</span>
+    <span class="war-ember e5">✦</span>
+    <span class="war-ember e6">•</span>
+    <svg class="war-horizon" viewBox="0 0 1440 160" preserveAspectRatio="none">
+      <path fill="rgba(20, 32, 22, 0.85)" d="M0,120 L180,75 L340,105 L520,55 L740,95 L960,45 L1180,88 L1340,62 L1440,85 L1440,160 L0,160 Z" />
+    </svg>
+    <!-- Slow-motion fighting soldier silhouettes -->
+    <div class="war-battlefield">
+      <svg class="war-soldier left-soldier s-a" viewBox="0 0 64 64">
+        <circle cx="24" cy="14" r="6" />
+        <path d="M16,22 L32,22 L30,40 L36,58 L28,58 L24,44 L18,58 L11,58 L17,39 Z" />
+        <rect x="28" y="25" width="22" height="4" rx="1.5" />
+      </svg>
+      <svg class="war-soldier left-soldier s-b" viewBox="0 0 64 64">
+        <circle cx="24" cy="18" r="6" />
+        <path d="M15,26 L32,26 L33,42 L40,58 L32,58 L25,45 L16,58 L10,58 L16,41 Z" />
+        <rect x="28" y="29" width="20" height="4" rx="1.5" />
+      </svg>
+      <svg class="war-soldier right-soldier s-c" viewBox="0 0 64 64">
+        <circle cx="40" cy="14" r="6" />
+        <path d="M32,22 L48,22 L47,39 L53,58 L46,58 L40,44 L36,58 L28,58 L34,40 Z" />
+        <rect x="14" y="25" width="22" height="4" rx="1.5" />
+      </svg>
+      <svg class="war-soldier right-soldier s-d" viewBox="0 0 64 64">
+        <circle cx="40" cy="18" r="6" />
+        <path d="M32,26 L49,26 L48,41 L54,58 L48,58 L39,45 L32,58 L24,58 L31,42 Z" />
+        <rect x="16" y="29" width="20" height="4" rx="1.5" />
+      </svg>
+      <div class="war-tracer t-right tr-1"></div>
+      <div class="war-tracer t-left tr-2"></div>
+      <div class="war-tracer t-right tr-3"></div>
+      <div class="war-flash f1"></div>
+      <div class="war-flash f2"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">🏫</div>
+        <div>
+          <h1 class="brand-title">Spirit Store Tracker</h1>
+          <p class="brand-subtitle">
+            <span id="live-dot" class="live-dot" title="Live sync active"></span>
+            <span id="live-label">Live Sync Connected</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div id="role-switch-wrap" class="role-switch" role="group" aria-label="View Mode">
+          <button id="role-student-btn" class="role-btn active" type="button">
+            🎒 Kid / Student
+          </button>
+          <button id="role-parent-btn" class="role-btn" type="button">
+            🛡️ Adult / Parent
+          </button>
+        </div>
+
+        <button id="settings-open-btn" class="btn btn-glass btn-sm" type="button" aria-label="Open Settings Sidebar">
+          ⚙️ Settings
+        </button>
+      </div>
+    </div>
+    <!-- Real Paint / Icing Drip SVG Edge (visible in Paint Drip & Ice Cream Drip themes) -->
+    <div class="drip-edge" aria-hidden="true">
+      <svg viewBox="0 0 1200 44" preserveAspectRatio="none">
+        <path class="drip-path-back" d="M0,0 L1200,0 L1200,14 C1160,14 1150,38 1125,38 C1100,38 1095,12 1065,12 C1030,12 1020,42 990,42 C960,42 955,16 920,16 C885,16 875,34 850,34 C825,34 815,10 780,10 C745,10 735,40 705,40 C675,40 665,14 630,14 C595,14 585,36 560,36 C535,36 525,12 490,12 C455,12 445,42 415,42 C385,42 375,16 340,16 C305,16 295,35 270,35 C245,35 235,11 200,11 C165,11 155,40 125,40 C95,40 85,14 50,14 C25,14 15,28 0,24 Z" />
+        <path class="drip-path-front" d="M0,0 L1200,0 L1200,8 C1175,8 1165,28 1142,28 C1120,28 1110,8 1080,8 C1050,8 1040,32 1012,32 C985,32 975,10 945,10 C910,10 900,26 875,26 C850,26 840,7 805,7 C770,7 760,31 730,31 C700,31 690,9 655,9 C620,9 610,27 585,27 C560,27 550,8 515,8 C480,8 470,32 440,32 C410,32 400,10 365,10 C330,10 320,26 295,26 C270,26 260,7 225,7 C190,7 180,30 150,30 C120,30 110,9 75,9 C45,9 30,22 0,18 Z" />
+      </svg>
+    </div>
+  </header>
+
+  <!-- Settings Sidebar -->
+  <div id="settings-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+  <aside id="settings-sidebar" class="settings-sidebar hidden" aria-label="Settings">
+    <div class="sidebar-header">
+      <h2>⚙️ Settings</h2>
+      <button id="settings-close-btn" class="icon-btn" type="button" aria-label="Close Settings">✕</button>
+    </div>
+
+    <div class="sidebar-content">
+      <div class="sidebar-section">
+        <span class="eyebrow">🎨 Theme</span>
+        <div id="theme-grid" class="theme-grid">
+          <button class="theme-option-btn" data-theme="drippy" type="button">⚡ Drippy</button>
+          <button class="theme-option-btn" data-theme="comic" type="button">💥 Comic</button>
+          <button class="theme-option-btn" data-theme="icecream" type="button">🍦 Ice Cream</button>
+          <button class="theme-option-btn" data-theme="paint" type="button">🎨 Paint Drip</button>
+          <button class="theme-option-btn" data-theme="arcade" type="button">🎮 8-Bit Arcade</button>
+          <button class="theme-option-btn" data-theme="miami" type="button">🌊 Miami Vice</button>
+          <button class="theme-option-btn" data-theme="sakura" type="button">🌸 Sakura</button>
+          <button class="theme-option-btn" data-theme="slime" type="button">👽 Alien Slime</button>
+          <button class="theme-option-btn" data-theme="gold" type="button">🏆 24K Gold</button>
+          <button class="theme-option-btn" data-theme="frost" type="button">❄️ Frostbite</button>
+          <button class="theme-option-btn" data-theme="car" type="button">🏎️ Midnight Car</button>
+          <button class="theme-option-btn" data-theme="war" type="button">⚔️ Warzone Ops</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <span class="eyebrow">👤 View Mode</span>
+        <div class="sidebar-mode-row">
+          <button id="sidebar-role-student-btn" class="btn btn-ghost btn-sm" type="button">🎒 Kid / Student</button>
+          <button id="sidebar-role-parent-btn" class="btn btn-ghost btn-sm" type="button">🛡️ Adult / Parent</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <span class="eyebrow">🔔 Notifications</span>
+        <button id="notif-btn" class="btn btn-primary-soft btn-sm" type="button" style="width:100%">
+          <span id="notif-icon">🔔</span>
+          <span id="notif-text">Enable Alerts</span>
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <span class="eyebrow">🔐 Parent Password</span>
+        <p id="sidebar-password-status" class="muted-text" style="font-size:0.82rem;margin-bottom:10px">
+          Required when switching from Kid Mode to Adult Mode.
+        </p>
+        <button id="sidebar-change-code-btn" class="btn btn-ghost btn-sm hidden" type="button" style="width:100%">
+          Change Parent Password
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <span class="eyebrow">✨ Setup</span>
+        <button id="sidebar-rerun-setup-btn" class="btn btn-ghost btn-sm" type="button" style="width:100%">
+          Re-run Welcome Setup
+        </button>
+        <button id="sidebar-clear-storage-btn" class="btn btn-danger-ghost btn-sm" type="button" style="width:100%">
+          🗑️ Clear Storage &amp; Reset
+        </button>
+        <button id="sidebar-dev-btn" class="btn btn-ghost btn-sm" type="button" style="width:100%">
+          🛠️ Dev Mode
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="container">
+    <!-- FIRST-OPEN WELCOME SETUP -->
+    <section id="welcome-setup-screen" class="view hidden">
+      <div class="card hero-card welcome-setup-card">
+        <div class="hero-icon">🏫</div>
+        <h2>Welcome to Spirit Store Tracker!</h2>
+        <p class="muted-text" style="margin-bottom:20px">
+          First, tell us who you are and pick how your screen should look.
+        </p>
+
+        <div class="welcome-step">
+          <span class="eyebrow">1. Are you a Parent or a Kid?</span>
+          <div class="welcome-role-grid">
+            <button id="welcome-role-kid" class="welcome-role-card active" data-role="student" type="button">
+              <span class="welcome-role-emoji">🎒</span>
+              <strong>Kid / Student</strong>
+              <span class="muted-text">Track my Spirit Store spending</span>
+            </button>
+            <button id="welcome-role-parent" class="welcome-role-card" data-role="parent" type="button">
+              <span class="welcome-role-emoji">🛡️</span>
+              <strong>Parent / Adult</strong>
+              <span class="muted-text">Manage budgets &amp; link students</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="welcome-step">
+          <span class="eyebrow">2. Decide what your screen looks like</span>
+          <div id="welcome-theme-grid" class="theme-grid">
+            <button class="theme-option-btn" data-theme="drippy" type="button">⚡ Drippy</button>
+            <button class="theme-option-btn" data-theme="comic" type="button">💥 Comic</button>
+            <button class="theme-option-btn" data-theme="icecream" type="button">🍦 Ice Cream</button>
+            <button class="theme-option-btn" data-theme="paint" type="button">🎨 Paint Drip</button>
+            <button class="theme-option-btn" data-theme="arcade" type="button">🎮 8-Bit Arcade</button>
+            <button class="theme-option-btn" data-theme="miami" type="button">🌊 Miami Vice</button>
+            <button class="theme-option-btn" data-theme="sakura" type="button">🌸 Sakura</button>
+            <button class="theme-option-btn" data-theme="slime" type="button">👽 Alien Slime</button>
+            <button class="theme-option-btn" data-theme="gold" type="button">🏆 24K Gold</button>
+            <button class="theme-option-btn" data-theme="frost" type="button">❄️ Frostbite</button>
+            <button class="theme-option-btn" data-theme="car" type="button">🏎️ Midnight Car</button>
+            <button class="theme-option-btn" data-theme="war" type="button">⚔️ Warzone Ops</button>
+          </div>
+        </div>
+
+        <button id="welcome-continue-btn" class="btn btn-primary btn-lg" type="button">
+          Continue →
+        </button>
+      </div>
+    </section>
+
+    <!-- STUDENT VIEW -->
+    <section id="student-view" class="view active">
+      <!-- Empty State: 0 Students -->
+      <div id="student-empty-onboarding" class="card hero-card hidden">
+        <div class="hero-icon">🎒</div>
+        <h2>Welcome to the Spirit Store!</h2>
+        <p class="muted-text">
+          Create your student profile to track your daily &amp; monthly spending and get a private code to share with a parent for live updates.
+        </p>
+        <form id="student-onboarding-form" class="onboarding-form">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="onboard-name">Your Name</label>
+              <input id="onboard-name" type="text" placeholder="e.g. Alex" required maxlength="30" />
+            </div>
+            <div class="field">
+              <label for="onboard-grade">Grade / Group</label>
+              <input id="onboard-grade" type="text" placeholder="e.g. 7th Grade" maxlength="25" />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="onboard-daily">Starting Daily Budget ($)</label>
+              <input id="onboard-daily" type="number" step="0.50" min="1" value="20" required />
+            </div>
+            <div class="field">
+              <label for="onboard-monthly">Starting Monthly Budget ($)</label>
+              <input id="onboard-monthly" type="number" step="0.50" min="1" value="60" required />
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg" type="submit">Create My Profile &amp; Get Code</button>
+        </form>
+      </div>
+
+      <!-- Active Student Dashboard -->
+      <div id="student-dashboard" class="hidden">
+        <div class="student-banner">
+          <div class="student-selector-wrap">
+            <label for="student-active-select" class="eyebrow">Shopping as</label>
+            <div class="selector-actions">
+              <select id="student-active-select" class="select-pill"></select>
+              <button id="student-new-profile-btn" class="btn btn-ghost btn-sm" type="button">+ New Student</button>
+            </div>
+          </div>
+
+          <div class="banner-right">
+            <!-- Hidden Share Code with 10s Unhide Countdown -->
+            <div class="share-code-box">
+              <div class="share-code-meta">
+                <span class="eyebrow" style="margin-bottom:0">Parent Link Code</span>
+                <div class="share-code-row">
+                  <span id="student-share-code" class="share-code-digits masked">••••••</span>
+                  <button id="unhide-code-btn" class="btn btn-xs btn-primary-soft" type="button">
+                    👁️ Unhide (10s)
+                  </button>
+                </div>
+                <div id="unhide-countdown-wrap" class="countdown-wrap hidden">
+                  <div class="countdown-track">
+                    <div id="unhide-countdown-bar" class="countdown-fill"></div>
+                  </div>
+                  <span id="unhide-countdown-text" class="countdown-text">Hiding in 10s</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="student-status-pill" class="status-pill status-safe">On Track</div>
+          </div>
+        </div>
+
+        <div id="alert-banner" class="alert-banner hidden" role="alert">
+          <div class="alert-banner-icon" id="alert-banner-icon">⚠️</div>
+          <div class="alert-banner-body">
+            <strong id="alert-banner-title">Getting close to your budget!</strong>
+            <p id="alert-banner-msg">You've used most of your spirit store budget.</p>
+          </div>
+        </div>
+
+        <div class="grid-main">
+          <!-- Left Column: Daily & Monthly Budgets + Quick Add -->
+          <div class="col-left">
+            <div class="budget-dual-grid">
+              <!-- Daily Budget Card -->
+              <div class="card budget-card">
+                <div class="budget-header">
+                  <div>
+                    <span class="eyebrow">Daily Budget</span>
+                    <div class="budget-remaining-row">
+                      <span id="student-daily-remaining" class="big-amount">$0.00</span>
+                      <span class="remaining-label">left today</span>
+                    </div>
+                  </div>
+                  <div class="budget-ring-wrap" aria-hidden="true">
+                    <svg class="budget-ring" viewBox="0 0 100 100">
+                      <circle class="ring-bg" cx="50" cy="50" r="42" />
+                      <circle id="daily-ring-progress" class="ring-fg" cx="50" cy="50" r="42" />
+                    </svg>
+                    <span id="daily-ring-pct" class="ring-pct">0%</span>
+                  </div>
+                </div>
+
+                <div class="progress-track">
+                  <div id="student-daily-bar" class="progress-fill"></div>
+                </div>
+
+                <div class="budget-stats two-col">
+                  <div class="stat-box">
+                    <span class="stat-label">Spent Today</span>
+                    <span id="student-daily-spent" class="stat-value">$0.00</span>
+                  </div>
+                  <div class="stat-box">
+                    <span class="stat-label">Daily Limit</span>
+                    <span id="student-daily-limit" class="stat-value">$0.00</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Monthly Budget Card -->
+              <div class="card budget-card">
+                <div class="budget-header">
+                  <div>
+                    <span class="eyebrow">Monthly Budget</span>
+                    <div class="budget-remaining-row">
+                      <span id="student-monthly-remaining" class="big-amount">$0.00</span>
+                      <span class="remaining-label">left this month</span>
+                    </div>
+                  </div>
+                  <div class="budget-ring-wrap" aria-hidden="true">
+                    <svg class="budget-ring" viewBox="0 0 100 100">
+                      <circle class="ring-bg" cx="50" cy="50" r="42" />
+                      <circle id="monthly-ring-progress" class="ring-fg" cx="50" cy="50" r="42" />
+                    </svg>
+                    <span id="monthly-ring-pct" class="ring-pct">0%</span>
+                  </div>
+                </div>
+
+                <div class="progress-track">
+                  <div id="student-monthly-bar" class="progress-fill"></div>
+                </div>
+
+                <div class="budget-stats two-col">
+                  <div class="stat-box">
+                    <span class="stat-label">Spent This Month</span>
+                    <span id="student-monthly-spent" class="stat-value">$0.00</span>
+                  </div>
+                  <div class="stat-box">
+                    <span class="stat-label">Monthly Limit</span>
+                    <span id="student-monthly-limit" class="stat-value">$0.00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Add Spirit Store Items -->
+            <div class="card">
+              <div class="card-header">
+                <h2>Quick-Add Spirit Gear</h2>
+                <span class="muted-text">Alert triggers at <strong id="student-warn-at">80%</strong></span>
+              </div>
+              <div id="catalog-grid" class="catalog-grid"></div>
+
+              <hr class="divider" />
+
+              <form id="custom-purchase-form" class="custom-form">
+                <h3>Custom Item</h3>
+                <div class="form-row">
+                  <input
+                    id="custom-item-name"
+                    type="text"
+                    placeholder="Item name (e.g. Foam Finger)"
+                    required
+                    maxlength="40"
+                  />
+                  <div class="price-input-wrap">
+                    <span class="currency-prefix">$</span>
+                    <input
+                      id="custom-item-price"
+                      type="number"
+                      step="0.01"
+                      min="0.01"
+                      placeholder="0.00"
+                      required
+                    />
+                  </div>
+                  <button id="custom-add-btn" class="btn btn-primary" type="submit">Add</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right Column: Insights, Wish List & Purchase History -->
+          <div class="col-right">
+            <!-- Category Spending Breakdown -->
+            <div class="card insight-card">
+              <div class="card-header">
+                <h2>📊 Spending Breakdown</h2>
+                <span id="student-total-spent-badge" class="badge">$0.00 total</span>
+              </div>
+              <div id="category-bar" class="category-bar"></div>
+              <div id="category-legend" class="category-legend"></div>
+            </div>
+
+            <!-- Daily Spending Calendar -->
+            <div class="card calendar-card">
+              <div class="card-header cal-header">
+                <h2>📅 Daily Spending Calendar</h2>
+                <div class="cal-nav">
+                  <button id="calendar-prev-btn" class="btn btn-ghost btn-xs" type="button" aria-label="Previous month">◀</button>
+                  <span id="calendar-month-label" class="cal-month-label">Month</span>
+                  <button id="calendar-next-btn" class="btn btn-ghost btn-xs" type="button" aria-label="Next month">▶</button>
+                  <button id="calendar-clear-day-btn" class="btn btn-primary-soft btn-xs hidden" type="button">All Days</button>
+                </div>
+              </div>
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              </div>
+              <div id="student-calendar-grid" class="cal-grid"></div>
+              <div id="student-cal-day-details" class="cal-day-details muted-text">Tap any date to see what was bought that day.</div>
+            </div>
+
+            <!-- Purchase History with Search & CSV Export -->
+            <div class="card history-card">
+              <div class="card-header">
+                <h2>Purchase History</h2>
+                <div class="history-header-actions">
+                  <span id="student-purchase-count" class="badge">0 items</span>
+                  <button id="export-csv-btn" class="btn btn-ghost btn-xs" type="button" title="Download CSV Receipt">⬇ CSV</button>
+                </div>
+              </div>
+              <div class="history-filters">
+                <input id="history-search-input" type="text" placeholder="Search items..." />
+                <select id="history-range-select" class="filter-select" aria-label="Filter timeframe">
+                  <option value="all">All Time</option>
+                  <option value="today">Today</option>
+                  <option value="month">This Month</option>
+                </select>
+              </div>
+              <ul id="student-history-list" class="history-list"></ul>
+            </div>
+
+            <!-- Suggestion Box -->
+            <div class="card suggestion-card">
+              <div class="card-header">
+                <h2>💡 Suggestion Box</h2>
+                <span id="student-suggestion-count" class="badge">0 sent</span>
+              </div>
+              <form id="student-suggestion-form" class="form-row suggestion-form">
+                <input id="student-suggestion-input" type="text" placeholder="Suggest an item or idea..." required maxlength="120" />
+                <button class="btn btn-primary btn-sm" type="submit">Send</button>
+              </form>
+              <p class="muted-text" style="font-size:0.78rem;margin-top:8px">Suggestions are sent privately to the developer.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARENT / ADULT VIEW -->
+    <section id="parent-view" class="view">
+      <!-- Locked / Setup Gate -->
+      <div id="parent-lock-screen" class="card hero-card">
+        <div class="hero-icon">🔐</div>
+        <h2 id="parent-lock-title">Adult / Parent Password Required</h2>
+        <p id="parent-lock-desc" class="muted-text">
+          Enter the password set by your parent to switch into Adult / Parent Mode.
+        </p>
+
+        <form id="parent-unlock-form" class="unlock-form">
+          <input
+            id="parent-code-input"
+            type="password"
+            placeholder="Enter parent password"
+            autocomplete="off"
+            required
+          />
+          <button id="parent-lock-submit-btn" class="btn btn-primary" type="submit">Unlock Adult Mode</button>
+        </form>
+        <p id="parent-code-error" class="error-text hidden">Incorrect password. Try again.</p>
+        <div style="margin-top:16px">
+          <button id="lock-back-kid-btn" class="btn btn-ghost btn-sm" type="button">← Back to Kid Mode</button>
+        </div>
+      </div>
+
+      <!-- Unlocked Parent Dashboard -->
+      <div id="parent-dashboard" class="hidden">
+        <div class="parent-top-bar">
+          <div>
+            <span class="eyebrow">Adult / Parent Mode • Personal Budget Hidden</span>
+            <h2>Managing Student Budgets</h2>
+          </div>
+          <div class="parent-actions">
+            <span class="code-pill" title="Current Parent Code">
+              Parent Code: <strong id="parent-active-code-display">1234</strong>
+            </span>
+            <button id="change-code-btn" class="btn btn-ghost btn-sm" type="button">Change Code</button>
+            <button id="parent-lock-btn" class="btn btn-ghost btn-sm" type="button">🔒 Lock</button>
+          </div>
+        </div>
+
+        <!-- Link Student via Code Card -->
+        <div class="card link-student-card">
+          <div class="link-student-inner">
+            <div>
+              <h3>🔗 Connect to a Student Live</h3>
+              <p class="muted-text">Ask the student to click <strong>Unhide (10s)</strong> on their screen and enter their 6-digit code here.</p>
+            </div>
+            <form id="parent-link-form" class="link-form">
+              <input
+                id="parent-link-code-input"
+                type="text"
+                inputmode="numeric"
+                placeholder="Enter 6-digit student code"
+                maxlength="10"
+                required
+              />
+              <button class="btn btn-primary" type="submit">Link Student</button>
+            </form>
+          </div>
+          <p id="parent-link-error" class="error-text hidden">No student found with that code. Check the code and try again.</p>
+        </div>
+
+        <!-- Empty State when 0 students linked -->
+        <div id="parent-no-students" class="card empty-parent-card hidden">
+          <div class="hero-icon">👀</div>
+          <h3>No Students Linked Yet</h3>
+          <p class="muted-text">
+            Enter a student's 6-digit link code above to start viewing and editing their Spirit Store budgets in real time.
+          </p>
+        </div>
+
+        <!-- Linked Student Cards Grid -->
+        <div id="parent-students-grid" class="parent-students-grid"></div>
+
+        <!-- Selected Student Editor -->
+        <div id="parent-editor-card" class="card editor-card hidden">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Live Budget Editor</span>
+              <h2 id="editor-student-name">Editing Student</h2>
+            </div>
+            <button id="editor-freeze-btn" class="btn btn-sm btn-warning-outline" type="button">
+              ❄️ Freeze Spending
+            </button>
+          </div>
+
+          <form id="parent-edit-form" class="editor-form">
+            <div class="editor-fields">
+              <div class="field">
+                <label for="edit-daily-budget">Daily Budget ($)</label>
+                <input id="edit-daily-budget" type="number" step="0.50" min="0" required />
+              </div>
+              <div class="field">
+                <label for="edit-monthly-budget">Monthly Budget ($)</label>
+                <input id="edit-monthly-budget" type="number" step="0.50" min="0" required />
+              </div>
+              <div class="field">
+                <label for="edit-threshold">Warning Alert At (%)</label>
+                <input id="edit-threshold" type="number" min="10" max="99" step="5" required />
+              </div>
+              <div class="field field-actions">
+                <button class="btn btn-primary" type="submit">Save &amp; Push Live</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="quick-adjust-row">
+            <span class="muted-text">Quick Adjust:</span>
+            <button class="btn btn-ghost btn-xs adjust-btn" data-target="daily" data-delta="5" type="button">+$5 Daily</button>
+            <button class="btn btn-ghost btn-xs adjust-btn" data-target="daily" data-delta="-5" type="button">-$5 Daily</button>
+            <button class="btn btn-ghost btn-xs adjust-btn" data-target="monthly" data-delta="10" type="button">+$10 Monthly</button>
+            <button class="btn btn-ghost btn-xs adjust-btn" data-target="monthly" data-delta="-10" type="button">-$10 Monthly</button>
+            <button id="parent-bonus-btn" class="btn btn-primary-soft btn-xs" type="button">🎁 Send Bonus</button>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="card-header cal-header">
+            <h3>📅 Student's Daily Spending Calendar</h3>
+            <div class="cal-nav">
+              <button id="parent-calendar-prev-btn" class="btn btn-ghost btn-xs" type="button" aria-label="Previous month">◀</button>
+              <span id="parent-calendar-month-label" class="cal-month-label">Month</span>
+              <button id="parent-calendar-next-btn" class="btn btn-ghost btn-xs" type="button" aria-label="Next month">▶</button>
+              <button id="parent-calendar-clear-day-btn" class="btn btn-primary-soft btn-xs hidden" type="button">All Days</button>
+            </div>
+          </div>
+          <div class="cal-weekdays" aria-hidden="true">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div id="parent-calendar-grid" class="cal-grid"></div>
+          <div id="parent-cal-day-details" class="cal-day-details muted-text">Tap any date to see what the student bought that day.</div>
+
+          <hr class="divider" />
+
+          <div class="card-header">
+            <h3>Student's Live Purchases</h3>
+            <span id="parent-purchase-count" class="badge">0 items</span>
+          </div>
+          <ul id="parent-history-list" class="history-list"></ul>
+        </div>
+
+        <!-- Parent Suggestion Box -->
+        <div class="card suggestion-card" style="margin-top:22px">
+          <div class="card-header">
+            <h3>💡 Suggestion Box</h3>
+            <span id="parent-suggestion-count" class="badge">0 sent</span>
+          </div>
+          <form id="parent-suggestion-form" class="form-row suggestion-form">
+            <input id="parent-suggestion-input" type="text" placeholder="Add a note or suggestion..." required maxlength="120" />
+            <button class="btn btn-primary btn-sm" type="submit">Send</button>
+          </form>
+          <p class="muted-text" style="font-size:0.78rem;margin-top:8px">Suggestions are sent privately to the developer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEV MODE VIEW (Only developer can view all suggestions) -->
+    <section id="dev-view" class="view">
+      <div id="dev-lock-screen" class="card hero-card">
+        <div class="hero-icon">🛠️</div>
+        <h2 id="dev-lock-title">Developer Mode</h2>
+        <p id="dev-lock-desc" class="muted-text">
+          Enter your developer password to view all submitted suggestions.
+        </p>
+        <form id="dev-unlock-form" class="unlock-form">
+          <input id="dev-code-input" type="password" placeholder="Enter dev password" autocomplete="off" required />
+          <button id="dev-lock-submit-btn" class="btn btn-primary" type="submit">Unlock Dev Mode</button>
+        </form>
+        <p id="dev-code-error" class="error-text hidden">Incorrect dev password. Try again.</p>
+        <div style="margin-top:16px">
+          <button id="dev-lock-back-btn" class="btn btn-ghost btn-sm" type="button">← Back</button>
+        </div>
+      </div>
+
+      <div id="dev-dashboard" class="hidden">
+        <div class="parent-top-bar">
+          <div>
+            <span class="eyebrow">Private Developer Console</span>
+            <h2>🛠️ Dev Mode — All Suggestions</h2>
+          </div>
+          <div class="parent-actions">
+            <button id="dev-change-code-btn" class="btn btn-ghost btn-sm" type="button">Change Dev Password</button>
+            <button id="dev-exit-btn" class="btn btn-primary-soft btn-sm" type="button">← Exit Dev Mode</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>💡 All Submitted Suggestions</h3>
+            <span id="dev-suggestion-count" class="badge">0 ideas</span>
+          </div>
+          <ul id="dev-suggestion-list" class="history-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button id="modal-close-btn" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="modal-form" class="modal-form">
+        <div id="modal-body"></div>
+        <div class="modal-footer">
+          <button id="modal-cancel-btn" class="btn btn-ghost" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
