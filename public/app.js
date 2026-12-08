@@ -1714,6 +1714,8 @@ function render() {
     ? 'You are in Adult Mode. You can update the parent password below.'
     : 'Required when switching from Kid Mode to Adult Mode.';
 
+  roleSwitchWrap.classList.toggle('hidden', devModeActive || !setupDone);
+
   if (devModeActive) {
     welcomeSetupScreen.classList.add('hidden');
     welcomeSetupScreen.classList.remove('active');
