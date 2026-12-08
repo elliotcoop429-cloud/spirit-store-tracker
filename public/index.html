@@ -277,6 +277,9 @@
         <button id="sidebar-clear-storage-btn" class="btn btn-danger-ghost btn-sm" type="button" style="width:100%">
           🗑️ Clear Storage &amp; Reset
         </button>
+        <button id="sidebar-store-btn" class="btn btn-primary-soft btn-sm" type="button" style="width:100%">
+          👩‍🏫 Spirit Store Lady
+        </button>
         <button id="sidebar-dev-btn" class="btn btn-ghost btn-sm" type="button" style="width:100%">
           🛠️ Dev Mode
         </button>
@@ -784,6 +787,84 @@
             <span id="dev-suggestion-count" class="badge">0 ideas</span>
           </div>
           <ul id="dev-suggestion-list" class="history-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPIRIT STORE LADY MODE (Access to every kid to add items) -->
+    <section id="store-view" class="view">
+      <div id="store-lock-screen" class="card hero-card">
+        <div class="hero-icon">👩‍🏫</div>
+        <h2 id="store-lock-title">Spirit Store Lady Mode</h2>
+        <p id="store-lock-desc" class="muted-text">
+          Enter the Spirit Store staff password to add items to any kid's account.
+        </p>
+        <form id="store-unlock-form" class="unlock-form">
+          <input id="store-code-input" type="password" placeholder="Enter store password" autocomplete="off" required />
+          <button id="store-lock-submit-btn" class="btn btn-primary" type="submit">Unlock Store Mode</button>
+        </form>
+        <p id="store-code-error" class="error-text hidden">Incorrect password. Try again.</p>
+        <div style="margin-top:16px">
+          <button id="store-lock-back-btn" class="btn btn-ghost btn-sm" type="button">← Back</button>
+        </div>
+      </div>
+
+      <div id="store-dashboard" class="hidden">
+        <div class="parent-top-bar">
+          <div>
+            <span class="eyebrow">Spirit Store Staff • Access to Every Kid</span>
+            <h2>👩‍🏫 Spirit Store Checkout</h2>
+          </div>
+          <div class="parent-actions">
+            <button id="store-change-code-btn" class="btn btn-ghost btn-sm" type="button">Change Store Password</button>
+            <button id="store-exit-btn" class="btn btn-primary-soft btn-sm" type="button">← Exit Store Mode</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:22px">
+          <div class="card-header">
+            <h3>All Students</h3>
+            <span id="store-student-count" class="badge">0 kids</span>
+          </div>
+          <div class="history-filters" style="margin-bottom:14px">
+            <input id="store-search-input" type="text" placeholder="Search any kid by name or grade..." />
+          </div>
+          <div id="store-students-grid" class="parent-students-grid" style="margin-bottom:0"></div>
+        </div>
+
+        <div id="store-checkout-card" class="card hidden">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Add Items to Account</span>
+              <h2 id="store-selected-name">Student</h2>
+            </div>
+            <span id="store-selected-status" class="status-pill status-safe">OK</span>
+          </div>
+          <p id="store-selected-budgets" class="muted-text" style="margin-bottom:16px"></p>
+
+          <div id="store-catalog-grid" class="catalog-grid"></div>
+
+          <hr class="divider" />
+
+          <form id="store-custom-form" class="custom-form">
+            <h3>Custom Item</h3>
+            <div class="form-row">
+              <input id="store-custom-name" type="text" placeholder="Item name" required maxlength="40" />
+              <div class="price-input-wrap">
+                <span class="currency-prefix">$</span>
+                <input id="store-custom-price" type="number" step="0.01" min="0.01" placeholder="0.00" required />
+              </div>
+              <button id="store-custom-add-btn" class="btn btn-primary" type="submit">Add to Kid</button>
+            </div>
+          </form>
+
+          <hr class="divider" />
+
+          <div class="card-header">
+            <h3>Recent Purchases</h3>
+            <span id="store-history-count" class="badge">0 items</span>
+          </div>
+          <ul id="store-history-list" class="history-list"></ul>
         </div>
       </div>
     </section>

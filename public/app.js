@@ -16,6 +16,7 @@ const LINKED_STUDENTS_KEY = 'spirit_store_linked_students_v1';
 const MY_STUDENTS_KEY = 'spirit_store_my_students_v1';
 const ACTIVE_STUDENT_KEY = 'spirit_store_active_student_v1';
 const SETUP_DONE_KEY = 'spirit_store_setup_done_v1';
+const WELCOME_ROLE_KEY = 'spirit_store_welcome_role_v1';
 
 const CLIENT_ID = 'client-' + Math.random().toString(36).slice(2, 10);
 const bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('spirit-store-sync') : null;
@@ -23,6 +24,7 @@ const bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('spiri
 const DEFAULT_FALLBACK_STATE = {
   parentCode: '',
   devCode: '',
+  storeCode: '',
   activeStudentId: null,
   updatedAt: Date.now(),
   students: {},
@@ -38,6 +40,7 @@ if (new URLSearchParams(window.location.search).get('role') === 'student') {
 
 let appState = null;
 let setupDone = localStorage.getItem(SETUP_DONE_KEY) === 'true';
+let welcomeRole = localStorage.getItem(WELCOME_ROLE_KEY) || localStorage.getItem(ROLE_STORAGE_KEY) || 'student';
 let pendingWelcomeRole = localStorage.getItem(ROLE_STORAGE_KEY) || 'student';
 let currentRole = localStorage.getItem(ROLE_STORAGE_KEY) || 'student';
 let parentUnlocked = localStorage.getItem(UNLOCKED_STORAGE_KEY) === 'true';
@@ -87,6 +90,7 @@ const sidebarPasswordStatus = document.getElementById('sidebar-password-status')
 const sidebarChangeCodeBtn = document.getElementById('sidebar-change-code-btn');
 const sidebarRerunSetupBtn = document.getElementById('sidebar-rerun-setup-btn');
 const sidebarClearStorageBtn = document.getElementById('sidebar-clear-storage-btn');
+const sidebarStoreBtn = document.getElementById('sidebar-store-btn');
 const sidebarDevBtn = document.getElementById('sidebar-dev-btn');
 const welcomeSetupScreen = document.getElementById('welcome-setup-screen');
 const welcomeRoleKidBtn = document.getElementById('welcome-role-kid');
@@ -118,8 +122,39 @@ const parentSuggestionForm = document.getElementById('parent-suggestion-form');
 const parentSuggestionInput = document.getElementById('parent-suggestion-input');
 const parentSuggestionCount = document.getElementById('parent-suggestion-count');
 
+const storeView = document.getElementById('store-view');
+const storeLockScreen = document.getElementById('store-lock-screen');
+const storeLockTitle = document.getElementById('store-lock-title');
+const storeLockDesc = document.getElementById('store-lock-desc');
+const storeLockSubmitBtn = document.getElementById('store-lock-submit-btn');
+const storeUnlockForm = document.getElementById('store-unlock-form');
+const storeCodeInput = document.getElementById('store-code-input');
+const storeCodeError = document.getElementById('store-code-error');
+const storeLockBackBtn = document.getElementById('store-lock-back-btn');
+const storeDashboard = document.getElementById('store-dashboard');
+const storeChangeCodeBtn = document.getElementById('store-change-code-btn');
+const storeExitBtn = document.getElementById('store-exit-btn');
+const storeStudentCount = document.getElementById('store-student-count');
+const storeSearchInput = document.getElementById('store-search-input');
+const storeStudentsGrid = document.getElementById('store-students-grid');
+const storeCheckoutCard = document.getElementById('store-checkout-card');
+const storeSelectedName = document.getElementById('store-selected-name');
+const storeSelectedStatus = document.getElementById('store-selected-status');
+const storeSelectedBudgets = document.getElementById('store-selected-budgets');
+const storeCatalogGrid = document.getElementById('store-catalog-grid');
+const storeCustomForm = document.getElementById('store-custom-form');
+const storeCustomName = document.getElementById('store-custom-name');
+const storeCustomPrice = document.getElementById('store-custom-price');
+const storeCustomAddBtn = document.getElementById('store-custom-add-btn');
+const storeHistoryCount = document.getElementById('store-history-count');
+const storeHistoryList = document.getElementById('store-history-list');
+
 let devModeActive = false;
 let devUnlocked = sessionStorage.getItem('spirit_store_dev_unlocked_v1') === 'true';
+let storeModeActive = false;
+let storeUnlocked = localStorage.getItem('spirit_store_lady_unlocked_v1') === 'true';
+let selectedStoreStudentId = null;
+let storeSearchQuery = '';
 
 function openSettingsSidebar() {
   settingsSidebar.classList.remove('hidden');
@@ -629,7 +664,13 @@ welcomeRoleParentBtn.addEventListener('click', () => {
 
 welcomeContinueBtn.addEventListener('click', () => {
   setupDone = true;
+  welcomeRole = pendingWelcomeRole;
   localStorage.setItem(SETUP_DONE_KEY, 'true');
+  localStorage.setItem(WELCOME_ROLE_KEY, welcomeRole);
+  if (welcomeRole === 'student') {
+    parentUnlocked = false;
+    localStorage.setItem(UNLOCKED_STORAGE_KEY, 'false');
+  }
   setRole(pendingWelcomeRole, true);
 });
 
@@ -655,8 +696,10 @@ sidebarClearStorageBtn.addEventListener('click', () => {
       localStorage.removeItem(MY_STUDENTS_KEY);
       localStorage.removeItem(ACTIVE_STUDENT_KEY);
       localStorage.removeItem(SETUP_DONE_KEY);
+      localStorage.removeItem(WELCOME_ROLE_KEY);
       localStorage.removeItem(THEME_STORAGE_KEY);
       setupDone = false;
+      welcomeRole = 'student';
       pendingWelcomeRole = 'student';
       currentRole = 'student';
       parentUnlocked = false;
@@ -672,8 +715,86 @@ sidebarClearStorageBtn.addEventListener('click', () => {
   );
 });
 
+sidebarStoreBtn.addEventListener('click', () => {
+  storeModeActive = true;
+  devModeActive = false;
+  closeSettingsSidebar();
+  render();
+});
+
+storeLockBackBtn.addEventListener('click', () => {
+  storeModeActive = false;
+  render();
+});
+
+storeExitBtn.addEventListener('click', () => {
+  storeModeActive = false;
+  render();
+});
+
+storeUnlockForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const entered = storeCodeInput.value.trim();
+  if (!appState.storeCode) {
+    if (entered.length < 3) {
+      storeCodeError.textContent = 'Password must be at least 3 characters.';
+      storeCodeError.classList.remove('hidden');
+      return;
+    }
+    storeUnlocked = true;
+    localStorage.setItem('spirit_store_lady_unlocked_v1', 'true');
+    storeCodeInput.value = '';
+    storeCodeError.classList.add('hidden');
+    pushState({ ...appState, storeCode: entered });
+    showToast('👩‍🏫 Store Password Set!', 'Spirit Store Lady mode unlocked.', 'success');
+    return;
+  }
+  if (entered === String(appState.storeCode)) {
+    storeUnlocked = true;
+    localStorage.setItem('spirit_store_lady_unlocked_v1', 'true');
+    storeCodeInput.value = '';
+    storeCodeError.classList.add('hidden');
+    render();
+  } else {
+    storeCodeError.textContent = 'Incorrect password. Try again.';
+    storeCodeError.classList.remove('hidden');
+  }
+});
+
+storeChangeCodeBtn.addEventListener('click', () => {
+  openModal(
+    'Change Spirit Store Password',
+    `
+      <div class="field">
+        <label for="new-store-code">New Store Password</label>
+        <input id="new-store-code" type="text" value="${escapeHtml(appState.storeCode || '')}" required minlength="3" maxlength="24" />
+      </div>
+    `,
+    () => {
+      const code = document.getElementById('new-store-code').value.trim();
+      if (!code) return;
+      pushState({ ...appState, storeCode: code });
+      showToast('Store Password Updated', 'New store password saved.', 'success');
+    }
+  );
+});
+
+storeSearchInput.addEventListener('input', () => {
+  storeSearchQuery = storeSearchInput.value;
+  renderStoreView();
+});
+
+storeCustomForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!selectedStoreStudentId) return;
+  addPurchaseForStudent(selectedStoreStudentId, storeCustomName.value, storeCustomPrice.value, 'Custom');
+  storeCustomName.value = '';
+  storeCustomPrice.value = '';
+});
+
 sidebarDevBtn.addEventListener('click', () => {
   devModeActive = true;
+  storeModeActive = false;
   closeSettingsSidebar();
   render();
 });
@@ -839,14 +960,13 @@ studentActiveSelect.addEventListener('change', () => {
   renderStudentView();
 });
 
-function addPurchase(name, price, category = 'Custom') {
-  const student = getActiveStudent();
+function addPurchaseForStudent(studentId, name, price, category = 'Custom') {
+  const student = appState?.students?.[studentId];
   if (!student) return;
   if (student.frozen) {
-    showToast('Spending Frozen', 'A parent paused your Spirit Store spending.', 'warn');
+    showToast('Spending Frozen', `${student.name}'s spending is paused by a parent.`, 'warn');
     return;
   }
-
   const cleanPrice = Math.round(Number(price) * 100) / 100;
   if (!name.trim() || isNaN(cleanPrice) || cleanPrice <= 0) return;
 
@@ -876,8 +996,14 @@ function addPurchase(name, price, category = 'Custom') {
   if (stats.level === 'warn' || stats.level === 'over') {
     sendBudgetNotification(updatedStudent, stats);
   } else {
-    showToast('Added Purchase', `${name.trim()} (${fmtMoney(cleanPrice)})`, 'success');
+    showToast('Added Purchase', `${name.trim()} (${fmtMoney(cleanPrice)}) for ${student.name}`, 'success');
   }
+}
+
+function addPurchase(name, price, category = 'Custom') {
+  const student = getActiveStudent();
+  if (!student) return;
+  addPurchaseForStudent(student.id, name, price, category);
 }
 
 function removePurchase(studentId, purchaseId) {
@@ -1732,6 +1858,115 @@ function renderDevView() {
   });
 }
 
+function renderStoreView() {
+  const hasStorePass = Boolean(appState.storeCode && String(appState.storeCode).trim());
+  if (!storeUnlocked) {
+    if (!hasStorePass) {
+      storeLockTitle.textContent = 'Set Spirit Store Password';
+      storeLockDesc.textContent = 'Create a staff password so the Spirit Store Lady can access every kid\'s account.';
+      storeCodeInput.placeholder = 'Create store password (min 3 chars)';
+      storeLockSubmitBtn.textContent = 'Set Password & Enter Store Mode';
+    } else {
+      storeLockTitle.textContent = 'Spirit Store Lady Mode';
+      storeLockDesc.textContent = 'Enter the Spirit Store staff password to add items to any kid\'s account.';
+      storeCodeInput.placeholder = 'Enter store password';
+      storeLockSubmitBtn.textContent = 'Unlock Store Mode';
+    }
+  }
+  storeLockScreen.classList.toggle('hidden', storeUnlocked);
+  storeDashboard.classList.toggle('hidden', !storeUnlocked);
+  if (!storeUnlocked) return;
+
+  const allStudents = Object.values(appState.students || {}).map(normalizeStudent);
+  const q = storeSearchQuery.trim().toLowerCase();
+  const matching = q
+    ? allStudents.filter((s) => s.name.toLowerCase().includes(q) || (s.grade || '').toLowerCase().includes(q))
+    : allStudents;
+
+  storeStudentCount.textContent = `${allStudents.length} ${allStudents.length === 1 ? 'kid' : 'kids'}`;
+  storeStudentsGrid.innerHTML = '';
+
+  if (matching.length === 0) {
+    storeStudentsGrid.innerHTML = `<div class="muted-text" style="padding:12px">No matching students found.</div>`;
+    storeCheckoutCard.classList.add('hidden');
+    return;
+  }
+
+  if (!selectedStoreStudentId || !appState.students?.[selectedStoreStudentId]) {
+    selectedStoreStudentId = matching[0].id;
+  }
+
+  const colorFor = (lvl) =>
+    lvl === 'over' ? 'var(--red)' : lvl === 'warn' ? 'var(--amber)' : lvl === 'frozen' ? '#3b82f6' : 'var(--green)';
+
+  matching.forEach((s) => {
+    const stats = getStudentStats(s);
+    const dPct = Math.min(100, Math.max(0, stats.daily.pct));
+    const mPct = Math.min(100, Math.max(0, stats.monthly.pct));
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = `student-mini-card ${s.id === selectedStoreStudentId ? 'selected' : ''}`;
+    card.innerHTML = `
+      <div class="mini-card-top">
+        <div>
+          <div class="mini-card-name">${escapeHtml(s.name)}</div>
+          <div class="mini-card-grade">${escapeHtml(s.grade)}</div>
+        </div>
+        <span class="status-pill status-${stats.level}" style="font-size:0.72rem;padding:3px 9px">
+          ${stats.level === 'frozen' ? 'Frozen' : stats.level === 'over' ? 'Over' : stats.level === 'warn' ? 'Close' : 'OK'}
+        </span>
+      </div>
+      <div class="mini-budget-row">
+        <div class="mini-card-amounts">Daily: ${fmtMoney(stats.daily.spent)} / ${fmtMoney(stats.daily.limit)}</div>
+        <div class="mini-progress-track">
+          <div class="mini-progress-fill" style="width:${dPct}%;background:${colorFor(stats.daily.level)}"></div>
+        </div>
+      </div>
+      <div class="mini-budget-row">
+        <div class="mini-card-amounts">Monthly: ${fmtMoney(stats.monthly.spent)} / ${fmtMoney(stats.monthly.limit)}</div>
+        <div class="mini-progress-track">
+          <div class="mini-progress-fill" style="width:${mPct}%;background:${colorFor(stats.monthly.level)}"></div>
+        </div>
+      </div>
+    `;
+    card.addEventListener('click', () => {
+      selectedStoreStudentId = s.id;
+      renderStoreView();
+    });
+    storeStudentsGrid.appendChild(card);
+  });
+
+  const selected = normalizeStudent(appState.students[selectedStoreStudentId]);
+  storeCheckoutCard.classList.toggle('hidden', !selected);
+  if (!selected) return;
+
+  const sStats = getStudentStats(selected);
+  storeSelectedName.textContent = `${selected.name} (${selected.grade})`;
+  storeSelectedStatus.className = `status-pill status-${sStats.level}`;
+  storeSelectedStatus.textContent = sStats.level === 'frozen' ? '❄️ Frozen' : sStats.level === 'over' ? '🚨 Over' : sStats.level === 'warn' ? '⚠️ Close' : '✅ OK';
+  storeSelectedBudgets.textContent = `Daily Left: ${fmtMoney(sStats.daily.remaining)} (of ${fmtMoney(sStats.daily.limit)}) • Monthly Left: ${fmtMoney(sStats.monthly.remaining)} (of ${fmtMoney(sStats.monthly.limit)})`;
+
+  storeCustomAddBtn.disabled = !!selected.frozen;
+  storeCatalogGrid.innerHTML = '';
+  CATALOG_ITEMS.forEach((item) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'catalog-item';
+    btn.disabled = !!selected.frozen;
+    btn.innerHTML = `
+      <span class="catalog-emoji">${item.emoji}</span>
+      <span class="catalog-name">${escapeHtml(item.name)}</span>
+      <span class="catalog-price">${fmtMoney(item.price)}</span>
+    `;
+    btn.addEventListener('click', () => addPurchaseForStudent(selected.id, item.name, item.price, item.category));
+    storeCatalogGrid.appendChild(btn);
+  });
+
+  const purchases = selected.purchases || [];
+  storeHistoryCount.textContent = `${purchases.length} items`;
+  renderHistoryList(storeHistoryList, selected, false, purchases);
+}
+
 function render() {
   if (!appState) return;
   const unlockedAdult = currentRole === 'parent' && parentUnlocked;
@@ -1740,7 +1975,21 @@ function render() {
     ? 'You are in Adult Mode. You can update the parent password below.'
     : 'Required when switching from Kid Mode to Adult Mode.';
 
-  roleSwitchWrap.classList.toggle('hidden', devModeActive || !setupDone);
+  const isKidDevice = setupDone && welcomeRole === 'student';
+  roleSwitchWrap.classList.toggle('hidden', devModeActive || storeModeActive || !setupDone || isKidDevice);
+  sidebarRoleParentBtn.classList.toggle('hidden', isKidDevice);
+
+  if (storeModeActive) {
+    welcomeSetupScreen.classList.add('hidden');
+    welcomeSetupScreen.classList.remove('active');
+    studentView.classList.remove('active');
+    parentView.classList.remove('active');
+    devView.classList.remove('active');
+    storeView.classList.add('active');
+    renderStoreView();
+    return;
+  }
+  storeView.classList.remove('active');
 
   if (devModeActive) {
     welcomeSetupScreen.classList.add('hidden');

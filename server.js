@@ -8,6 +8,8 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 
 const DEFAULT_STATE = {
   parentCode: '',
+  devCode: '',
+  storeCode: '',
   activeStudentId: null,
   updatedAt: Date.now(),
   students: {},
