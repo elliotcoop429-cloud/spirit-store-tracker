@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Canvas HW & Classwork Scanner",
+  "version": "1.5.2",
+  "description": "Scans Canvas for Homework, Classwork, and Tests, and scans My Pinecrest (Blackbaud) for grades.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*.instructure.com/*",
+    "*://*.myschoolapp.com/*",
+    "https://raw.githubusercontent.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Canvas Tasks & Grades",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canvas HW & Classwork Scanner</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <h1>Canvas Tasks</h1>
+        </div>
+        <div class="header-actions">
+          <button id="homeBtn" class="icon-btn" title="Open Full Home Screen" aria-label="Open Home Screen">
+            Home ↗
+          </button>
+          <button id="copyBtn" class="icon-btn" title="Copy list to clipboard" aria-label="Copy list">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+          <button id="scanBtn" class="primary-btn">
+            <span id="scanBtnText">Scan Page</span>
+          </button>
+        </div>
+      </div>
+      <div id="siteBadge" class="site-badge">Ready to scan your active Canvas tab</div>
+    </header>
+
+    <section id="statsBar" class="stats-bar hidden">
+      <div class="stat-pill">
+        <span class="stat-num" id="statTotal">0</span>
+        <span class="stat-label">To Do</span>
+      </div>
+      <div class="stat-pill stat-overdue">
+        <span class="stat-num" id="statOverdue">0</span>
+        <span class="stat-label">Overdue</span>
+      </div>
+      <div class="stat-pill stat-hw">
+        <span class="stat-num" id="statHW">0</span>
+        <span class="stat-label">HW</span>
+      </div>
+      <div class="stat-pill stat-cw">
+        <span class="stat-num" id="statCW">0</span>
+        <span class="stat-label">Classwork</span>
+      </div>
+    </section>
+
+    <section id="controlsBar" class="controls-bar hidden">
+      <div class="filter-tabs" role="tablist">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="hw">Homework</button>
+        <button class="filter-tab" data-filter="classwork">Classwork</button>
+        <button class="filter-tab" data-filter="quiz">Tests</button>
+      </div>
+      <div class="search-row">
+        <input type="text" id="searchInput" placeholder="Filter by title or course..." />
+        <label class="toggle-done">
+          <input type="checkbox" id="showDoneToggle" />
+          <span>Show checked</span>
+        </label>
+      </div>
+    </section>
+
+    <main id="content" class="content">
+      <div id="emptyState" class="empty-state">
+        <p class="empty-title">Open any Canvas page and click <strong>Scan Page</strong></p>
+        <p class="empty-sub">Works on your Canvas Dashboard, Course pages, Assignments, or Calendar.</p>
+      </div>
+      <div id="loadingState" class="loading-state hidden">
+        <div class="spinner"></div>
+        <p>Scanning Canvas assignments &amp; classwork...</p>
+      </div>
+      <div id="errorState" class="error-state hidden">
+        <p id="errorMessage"></p>
+      </div>
+      <div id="taskList" class="task-list hidden"></div>
+    </main>
+
+    <footer id="toast" class="toast hidden">Copied to clipboard!</footer>
+  </div>
+  <script src="confetti.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

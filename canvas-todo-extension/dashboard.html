@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canvas Tasks &amp; Grades — Home Screen</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="page-bg"></div>
+  <div id="customBgLayer" class="custom-bg-layer"></div>
+  <div id="bgScrim" class="bg-scrim"></div>
+  <div class="shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 id="greeting">Your Canvas Home</h1>
+          <p id="subtitle" class="subtitle">Loading your latest scan...</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="view-switcher" role="tablist">
+          <button class="view-tab active" data-view="tasks">Tasks</button>
+          <button class="view-tab" data-view="calendar">Calendar</button>
+          <button class="view-tab" data-view="schedule">Schedule</button>
+          <button class="view-tab" data-view="grades">Grades (My Pinecrest)</button>
+        </div>
+        <button id="bgBtn" class="btn btn-ghost">Background</button>
+        <button id="copyAllBtn" class="btn btn-ghost">Copy Checklist</button>
+        <a id="openCanvasLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost hidden">Open Canvas ↗</a>
+        <button id="scanGradesBtn" class="btn btn-ghost">
+          <span id="scanGradesText">Scan Blackbaud Grades</span>
+        </button>
+        <button id="rescanBtn" class="btn btn-primary">
+          <span id="rescanText">Scan Canvas</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- TASKS VIEW -->
+    <div id="tasksView">
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Total To Do</span>
+          <span class="kpi-value" id="kpiTotal">0</span>
+          <span class="kpi-sub" id="kpiDoneText">0 checked off</span>
+        </div>
+        <div class="kpi-card kpi-urgent">
+          <span class="kpi-label">Urgent (Overdue / Today)</span>
+          <span class="kpi-value" id="kpiUrgent">0</span>
+          <span class="kpi-sub" id="kpiOverdueText">0 overdue</span>
+        </div>
+        <div class="kpi-card kpi-hw">
+          <span class="kpi-label">Homework</span>
+          <span class="kpi-value" id="kpiHW">0</span>
+          <span class="kpi-sub">Out-of-class work</span>
+        </div>
+        <div class="kpi-card kpi-cw">
+          <span class="kpi-label">Classwork</span>
+          <span class="kpi-value" id="kpiCW">0</span>
+          <span class="kpi-sub">In-class / CW items</span>
+        </div>
+      </section>
+
+      <section id="courseStrip" class="course-strip hidden"></section>
+
+      <main class="main-grid">
+        <section class="panel tasks-panel">
+          <div class="panel-header">
+            <div class="filter-row">
+              <div class="filter-pills" role="tablist">
+                <button class="pill active" data-filter="all">All</button>
+                <button class="pill" data-filter="hw">Homework</button>
+                <button class="pill" data-filter="classwork">Classwork</button>
+                <button class="pill" data-filter="quiz">Tests</button>
+              </div>
+              <button id="toggleCustomTaskBtn" class="btn btn-ghost btn-sm">+ Add Task</button>
+            </div>
+            <div id="customTaskForm" class="custom-task-form hidden">
+              <input type="text" id="ctTitle" placeholder="Task title (e.g. Study for Algebra quiz)" />
+              <input type="text" id="ctCourse" placeholder="Class / tag (optional)" />
+              <select id="ctCategory">
+                <option value="hw">Homework</option>
+                <option value="classwork">Classwork</option>
+                <option value="quiz">Test</option>
+              </select>
+              <input type="date" id="ctDue" />
+              <button id="saveCustomTaskBtn" class="btn btn-primary btn-sm">Add</button>
+            </div>
+            <div class="search-controls">
+              <input type="text" id="searchInput" placeholder="Search assignments or courses..." />
+              <label class="toggle-wrap">
+                <input type="checkbox" id="showDoneToggle" />
+                <span>Show checked off</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="statusBanner" class="status-banner hidden"></div>
+          <div id="taskContainer" class="task-container"></div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="panel focus-panel">
+            <div class="sidebar-title-row">
+              <h2>Priority Focus</h2>
+              <span class="badge-soft" id="focusCount">0</span>
+            </div>
+            <p class="sidebar-desc">Most urgent overdue or due-today tasks.</p>
+            <div id="focusList" class="focus-list"></div>
+          </section>
+
+          <section class="panel breakdown-panel">
+            <h2>Workload Breakdown</h2>
+            <div class="progress-block">
+              <div class="progress-label">
+                <span>Completion Progress</span>
+                <span id="progressPct">0%</span>
+              </div>
+              <div class="progress-track">
+                <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="category-bars">
+              <div class="cat-row">
+                <span>Homework</span>
+                <span id="barHWCount">0</span>
+              </div>
+              <div class="progress-track small">
+                <div id="barHW" class="progress-fill hw" style="width: 0%"></div>
+              </div>
+
+              <div class="cat-row">
+                <span>Classwork</span>
+                <span id="barCWCount">0</span>
+              </div>
+              <div class="progress-track small">
+                <div id="barCW" class="progress-fill cw" style="width: 0%"></div>
+              </div>
+
+              <div class="cat-row">
+                <span>Tests &amp; Quizzes</span>
+                <span id="barQuizCount">0</span>
+              </div>
+              <div class="progress-track small">
+                <div id="barQuiz" class="progress-fill quiz" style="width: 0%"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel timer-panel">
+            <div class="sidebar-title-row">
+              <h2>Focus Timer</h2>
+              <div class="timer-presets">
+                <button class="btn btn-ghost btn-xs timer-preset active" data-mins="25">25m</button>
+                <button class="btn btn-ghost btn-xs timer-preset" data-mins="15">15m</button>
+                <button class="btn btn-ghost btn-xs timer-preset" data-mins="5">5m</button>
+              </div>
+            </div>
+            <div id="timerDisplay" class="timer-display">25:00</div>
+            <div class="timer-controls">
+              <button id="timerStartBtn" class="btn btn-primary btn-sm">Start</button>
+              <button id="timerResetBtn" class="btn btn-ghost btn-sm">Reset</button>
+            </div>
+          </section>
+
+          <section class="panel notes-panel">
+            <div class="sidebar-title-row">
+              <h2>Quick Notes</h2>
+              <span id="notesSavedStatus" class="sidebar-desc" style="margin:0;">Saved</span>
+            </div>
+            <textarea id="quickNotesInput" class="quick-notes-area" rows="4" placeholder="Jot down reminders, locker combo, or study notes..."></textarea>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <!-- CALENDAR VIEW -->
+    <div id="calendarView" class="hidden">
+      <div id="calendarLayout" class="calendar-layout">
+        <section class="panel calendar-panel">
+          <div class="cal-header">
+            <h2 id="calMonthLabel">December 2026</h2>
+            <div class="cal-controls">
+              <div class="cal-mode-switcher" role="tablist">
+                <button class="cal-mode-btn active" data-cal-mode="month">Month</button>
+                <button class="cal-mode-btn" data-cal-mode="week">Week</button>
+                <button class="cal-mode-btn" data-cal-mode="day">Day</button>
+              </div>
+              <div class="cal-nav">
+                <button id="calPrevBtn" class="btn btn-ghost btn-sm">‹ Prev</button>
+                <button id="calTodayBtn" class="btn btn-ghost btn-sm">Today</button>
+                <button id="calNextBtn" class="btn btn-ghost btn-sm">Next ›</button>
+              </div>
+            </div>
+          </div>
+          <div id="calWeekdays" class="cal-weekdays">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div id="calGrid" class="cal-grid"></div>
+        </section>
+
+        <aside id="calDayPanel" class="panel cal-day-panel">
+          <div class="sidebar-title-row">
+            <h2 id="calSelectedTitle">Today</h2>
+            <span class="badge-soft" id="calSelectedCount">0</span>
+          </div>
+          <p id="calSelectedSub" class="sidebar-desc">Assignments due on this day.</p>
+          <div id="calDayList" class="cal-day-list"></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- SCHEDULE VIEW (MY PINECREST STUDENT: MY DAY) -->
+    <div id="scheduleView" class="hidden">
+      <section class="panel grades-panel">
+        <div class="grades-header">
+          <div>
+            <h2>My Day Schedule</h2>
+            <p id="scheduleMeta" class="sidebar-desc">From My Pinecrest → Student: My Day → Schedule</p>
+          </div>
+          <button id="scanScheduleBtn" class="btn btn-primary btn-sm">
+            <span id="scanScheduleText">Scan Schedule</span>
+          </button>
+        </div>
+        <div id="scheduleBanner" class="status-banner hidden"></div>
+        <div id="scheduleList" class="schedule-list"></div>
+      </section>
+    </div>
+
+    <!-- GRADES VIEW (MY PINECREST / BLACKBAUD) -->
+    <div id="gradesView" class="hidden">
+      <section class="panel grades-panel">
+        <div class="grades-header">
+          <div>
+            <h2>My Pinecrest (Blackbaud) Grades</h2>
+            <p id="gradesMeta" class="sidebar-desc">Open your My Pinecrest / Blackbaud tab and click <strong>Scan Blackbaud Grades</strong> (it will switch to Progress &amp; click Show automatically).</p>
+          </div>
+          <div class="grades-actions">
+            <input type="text" id="customBlackbaudHost" placeholder="Optional custom domain (e.g. pinecrest.myschoolapp.com)" class="custom-host-input" />
+          </div>
+        </div>
+        <div id="gradesBanner" class="status-banner hidden"></div>
+        <div id="gradesGrid" class="grades-grid"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- GRADE DETAILS MODAL -->
+  <div id="gradeDetailModal" class="modal-backdrop hidden">
+    <div class="modal-card glass-panel modal-wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="gdCourseTitle">Course Grade Details</h3>
+          <p id="gdCourseSub" class="sidebar-desc" style="margin-bottom: 0;"></p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span id="gdOverallPill" class="grade-pill grade-a">--</span>
+          <button id="closeGradeModal" class="btn btn-ghost btn-sm">✕</button>
+        </div>
+      </div>
+
+      <div id="whatIfBox" class="whatif-box hidden"></div>
+      <div id="gdBody" class="gd-body"></div>
+    </div>
+  </div>
+
+  <!-- CUSTOM BACKGROUND MODAL -->
+  <div id="bgModal" class="modal-backdrop hidden">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3>Custom Background</h3>
+        <button id="closeBgModal" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+      <p class="sidebar-desc">Upload any image or video (MP4, WebM, JPG, PNG, GIF) or paste a direct media URL.</p>
+
+      <label class="file-drop">
+        <span>Choose Image or Video File</span>
+        <input type="file" id="bgFileInput" accept="image/*,video/*" hidden />
+      </label>
+
+      <div class="url-row">
+        <input type="text" id="bgUrlInput" placeholder="Paste image or video URL..." class="custom-host-input" />
+        <button id="applyBgUrlBtn" class="btn btn-primary">Apply</button>
+      </div>
+
+      <div class="dim-row">
+        <label for="bgDimRange">Background Blur</label>
+        <input type="range" id="bgDimRange" min="0" max="24" value="6" />
+      </div>
+
+      <div class="modal-footer">
+        <button id="resetBgBtn" class="btn btn-ghost">Reset to Default</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden">Copied to clipboard!</div>
+  <script src="confetti.js"></script>
+  <script src="bgManager.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
