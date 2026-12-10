@@ -78,12 +78,11 @@ let historySearchQuery = '';
 let historyRangeFilter = 'all';
 
 // DOM elements
-const THEME_STORAGE_KEY = 'spirit_store_theme_v1';
 const settingsOpenBtn = document.getElementById('settings-open-btn');
 const settingsCloseBtn = document.getElementById('settings-close-btn');
 const settingsBackdrop = document.getElementById('settings-backdrop');
 const settingsSidebar = document.getElementById('settings-sidebar');
-const themeOptionBtns = document.querySelectorAll('.theme-option-btn');
+const sidebarBgBtn = document.getElementById('sidebar-bg-btn');
 const sidebarRoleStudentBtn = document.getElementById('sidebar-role-student-btn');
 const sidebarRoleParentBtn = document.getElementById('sidebar-role-parent-btn');
 const sidebarPasswordStatus = document.getElementById('sidebar-password-status');
@@ -170,21 +169,149 @@ settingsOpenBtn.addEventListener('click', openSettingsSidebar);
 settingsCloseBtn.addEventListener('click', closeSettingsSidebar);
 settingsBackdrop.addEventListener('click', closeSettingsSidebar);
 
-function applyTheme(theme) {
-  const valid = ['drippy', 'comic', 'icecream', 'paint', 'arcade', 'miami', 'sakura', 'slime', 'gold', 'frost', 'car', 'war'].includes(theme)
-    ? theme
-    : 'drippy';
-  document.documentElement.setAttribute('data-theme', valid);
-  localStorage.setItem(THEME_STORAGE_KEY, valid);
-  themeOptionBtns.forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.theme === valid);
+
+
+// Topbar date label & pill nav
+const topbarDateLabel = document.getElementById('topbar-date-label');
+if (topbarDateLabel) {
+  topbarDateLabel.textContent = new Date().toLocaleDateString([], {
+    weekday: 'long',
+    month: 'short',
+    day: 'numeric'
+  });
+}
+const topbarStoreBtn = document.getElementById('topbar-store-btn');
+if (topbarStoreBtn) {
+  topbarStoreBtn.addEventListener('click', () => {
+    storeModeActive = !storeModeActive;
+    devModeActive = false;
+    render();
   });
 }
 
-themeOptionBtns.forEach((btn) => {
-  btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
-});
-applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'drippy');
+// Custom Background & Blur Modal
+const CUSTOM_BG_STORAGE_KEY = 'spirit_store_custom_bg_v1';
+const BG_BLUR_STORAGE_KEY = 'spirit_store_bg_blur_v1';
+const customBgLayer = document.getElementById('custom-bg-layer');
+const bgOpenBtn = document.getElementById('bg-open-btn');
+const bgModalBackdrop = document.getElementById('bg-modal-backdrop');
+const bgModalCloseBtn = document.getElementById('bg-modal-close-btn');
+const bgFileInput = document.getElementById('bg-file-input');
+const bgUrlInput = document.getElementById('bg-url-input');
+const bgUrlApplyBtn = document.getElementById('bg-url-apply-btn');
+const bgBlurSlider = document.getElementById('bg-blur-slider');
+const bgBlurValue = document.getElementById('bg-blur-value');
+const bgResetBtn = document.getElementById('bg-reset-btn');
+
+function applyBgBlur(px) {
+  const val = Math.max(0, Math.min(24, Number(px) || 0));
+  document.documentElement.style.setProperty('--bg-blur', `${val}px`);
+  if (bgBlurSlider) bgBlurSlider.value = String(val);
+  if (bgBlurValue) bgBlurValue.textContent = `${val}px`;
+  localStorage.setItem(BG_BLUR_STORAGE_KEY, String(val));
+}
+
+function renderCustomBg(bgData) {
+  if (!customBgLayer) return;
+  customBgLayer.innerHTML = '';
+  if (!bgData || !bgData.url) {
+    customBgLayer.classList.add('hidden');
+    return;
+  }
+  customBgLayer.classList.remove('hidden');
+  if (bgData.isVideo) {
+    const video = document.createElement('video');
+    video.className = 'bg-media';
+    video.src = bgData.url;
+    video.autoplay = true;
+    video.loop = true;
+    video.muted = true;
+    video.playsInline = true;
+    customBgLayer.appendChild(video);
+  } else {
+    const img = document.createElement('img');
+    img.className = 'bg-media';
+    img.src = bgData.url;
+    img.alt = 'Custom background';
+    customBgLayer.appendChild(img);
+  }
+}
+
+function saveCustomBg(url, isVideo) {
+  const data = { url, isVideo: Boolean(isVideo) };
+  try {
+    localStorage.setItem(CUSTOM_BG_STORAGE_KEY, JSON.stringify(data));
+  } catch (_) {
+    showToast('File Too Large', 'Could not save large file permanently, showing for this session.', 'warn');
+  }
+  renderCustomBg(data);
+}
+
+if (bgOpenBtn && bgModalBackdrop) {
+  bgOpenBtn.addEventListener('click', () => bgModalBackdrop.classList.remove('hidden'));
+  if (sidebarBgBtn) {
+    sidebarBgBtn.addEventListener('click', () => {
+      closeSettingsSidebar();
+      bgModalBackdrop.classList.remove('hidden');
+    });
+  }
+  bgModalCloseBtn.addEventListener('click', () => bgModalBackdrop.classList.add('hidden'));
+  bgModalBackdrop.addEventListener('click', (e) => {
+    if (e.target === bgModalBackdrop) bgModalBackdrop.classList.add('hidden');
+  });
+}
+
+if (bgBlurSlider) {
+  bgBlurSlider.addEventListener('input', (e) => applyBgBlur(e.target.value));
+}
+
+if (bgUrlApplyBtn && bgUrlInput) {
+  bgUrlApplyBtn.addEventListener('click', () => {
+    const url = bgUrlInput.value.trim();
+    if (!url) return;
+    const isVideo = /\.(mp4|webm|mov|ogg)(\?|$)/i.test(url) || url.startsWith('data:video/');
+    saveCustomBg(url, isVideo);
+    showToast('Background Updated', 'Custom background applied.', 'success');
+  });
+}
+
+if (bgFileInput) {
+  bgFileInput.addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const isVideo = file.type.startsWith('video/');
+    if (isVideo) {
+      const objUrl = URL.createObjectURL(file);
+      renderCustomBg({ url: objUrl, isVideo: true });
+      showToast('Video Background Applied', 'Active for this session.', 'success');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        saveCustomBg(reader.result, false);
+        showToast('Background Updated', 'Custom image background applied.', 'success');
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+if (bgResetBtn) {
+  bgResetBtn.addEventListener('click', () => {
+    localStorage.removeItem(CUSTOM_BG_STORAGE_KEY);
+    if (bgUrlInput) bgUrlInput.value = '';
+    renderCustomBg(null);
+    applyBgBlur(6);
+    showToast('Background Reset', 'Restored default Liquid Glass background.', 'success');
+  });
+}
+
+applyBgBlur(localStorage.getItem(BG_BLUR_STORAGE_KEY) ?? '6');
+try {
+  const savedBg = JSON.parse(localStorage.getItem(CUSTOM_BG_STORAGE_KEY) || 'null');
+  if (savedBg) renderCustomBg(savedBg);
+} catch (_) {}
 
 const notifBtn = document.getElementById('notif-btn');
 const notifText = document.getElementById('notif-text');
@@ -697,7 +824,10 @@ sidebarClearStorageBtn.addEventListener('click', () => {
       localStorage.removeItem(ACTIVE_STUDENT_KEY);
       localStorage.removeItem(SETUP_DONE_KEY);
       localStorage.removeItem(WELCOME_ROLE_KEY);
-      localStorage.removeItem(THEME_STORAGE_KEY);
+      localStorage.removeItem(CUSTOM_BG_STORAGE_KEY);
+      localStorage.removeItem(BG_BLUR_STORAGE_KEY);
+      renderCustomBg(null);
+      applyBgBlur(6);
       setupDone = false;
       welcomeRole = 'student';
       pendingWelcomeRole = 'student';
@@ -708,7 +838,6 @@ sidebarClearStorageBtn.addEventListener('click', () => {
       myActiveStudentId = null;
       selectedParentStudentId = null;
       selectedCalendarDayKey = null;
-      applyTheme('drippy');
       pushState(JSON.parse(JSON.stringify(DEFAULT_FALLBACK_STATE)), true);
       showToast('Storage Cleared', 'App reset to a fresh start.', 'success');
     }
@@ -1978,6 +2107,11 @@ function render() {
   const isKidDevice = setupDone && welcomeRole === 'student';
   roleSwitchWrap.classList.toggle('hidden', devModeActive || storeModeActive || !setupDone || isKidDevice);
   sidebarRoleParentBtn.classList.toggle('hidden', isKidDevice);
+  if (topbarStoreBtn) {
+    topbarStoreBtn.classList.toggle('active', storeModeActive);
+  }
+  roleStudentBtn.classList.toggle('active', !storeModeActive && !devModeActive && currentRole === 'student');
+  roleParentBtn.classList.toggle('active', !storeModeActive && !devModeActive && currentRole === 'parent');
 
   if (storeModeActive) {
     welcomeSetupScreen.classList.add('hidden');

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#8b5cf6" />
+  <meta name="theme-color" content="#e11d48" />
   <title>Spirit Store Tracker</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
@@ -11,174 +11,12 @@
 </head>
 <body>
   <div class="ambient-bg" aria-hidden="true"></div>
-  <!-- Miami Vice Synthwave Sunset + Ocean Waves -->
-  <div class="miami-scene" aria-hidden="true">
-    <div class="miami-sun"></div>
-    <svg class="miami-waves" viewBox="0 0 1440 260" preserveAspectRatio="none">
-      <path class="wave-back" d="M0,120 C240,60 420,180 720,120 C1020,60 1200,170 1440,110 L1440,260 L0,260 Z" />
-      <path class="wave-mid" d="M0,155 C260,210 480,100 760,155 C1040,210 1240,115 1440,160 L1440,260 L0,260 Z" />
-      <path class="wave-front" d="M0,195 C300,150 540,235 840,190 C1120,145 1280,220 1440,195 L1440,260 L0,260 Z" />
-    </svg>
-  </div>
+  <div id="custom-bg-layer" class="custom-bg-layer hidden" aria-hidden="true"></div>
 
-  <!-- Sakura Anime Flowers & Drifting Petals -->
-  <div class="sakura-scene" aria-hidden="true">
-    <svg class="sakura-flower fl-1" viewBox="0 0 100 100">
-      <g fill="#f472b6" stroke="#be185d" stroke-width="2">
-        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(0 50 50)" />
-        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(72 50 50)" />
-        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(144 50 50)" />
-        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(216 50 50)" />
-        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(288 50 50)" />
-      </g>
-      <circle cx="50" cy="50" r="7" fill="#fde047" />
-    </svg>
-    <svg class="sakura-flower fl-2" viewBox="0 0 100 100">
-      <g fill="#f9a8d4" stroke="#db2777" stroke-width="2">
-        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(0 50 50)" />
-        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(72 50 50)" />
-        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(144 50 50)" />
-        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(216 50 50)" />
-        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(288 50 50)" />
-      </g>
-      <circle cx="50" cy="50" r="7" fill="#fde047" />
-    </svg>
-    <svg class="sakura-flower fl-3" viewBox="0 0 100 100">
-      <g fill="#f472b6" stroke="#be185d" stroke-width="2">
-        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(0 50 50)" />
-        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(72 50 50)" />
-        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(144 50 50)" />
-        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(216 50 50)" />
-        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(288 50 50)" />
-      </g>
-      <circle cx="50" cy="50" r="7" fill="#fde047" />
-    </svg>
-    <svg class="sakura-flower fl-4" viewBox="0 0 100 100">
-      <g fill="#fbcfe8" stroke="#db2777" stroke-width="2">
-        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(0 50 50)" />
-        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(72 50 50)" />
-        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(144 50 50)" />
-        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(216 50 50)" />
-        <path d="M50,48 C35,18 65,18 50,48 Z" transform="rotate(288 50 50)" />
-      </g>
-      <circle cx="50" cy="50" r="7" fill="#fde047" />
-    </svg>
-    <span class="petal p1">🌸</span>
-    <span class="petal p2">🌸</span>
-    <span class="petal p3">🌸</span>
-    <span class="petal p4">💮</span>
-    <span class="petal p5">🌸</span>
-    <span class="petal p6">🌸</span>
-    <span class="petal p7">💮</span>
-    <span class="petal p8">🌸</span>
-    <span class="petal p9">🌸</span>
-    <span class="petal p10">🌸</span>
-  </div>
-
-  <!-- Frostbite Ice: Frozen Pine Forest + Frequent Snowflakes -->
-  <div class="frost-scene" aria-hidden="true">
-    <svg class="frost-forest" viewBox="0 0 1440 280" preserveAspectRatio="none">
-      <!-- Back snowy hills -->
-      <path fill="rgba(186, 230, 253, 0.7)" d="M0,190 Q360,120 720,175 T1440,165 L1440,280 L0,280 Z" />
-      <!-- Back pine trees -->
-      <g fill="#7dd3fc">
-        <polygon points="80,220 115,120 150,220" />
-        <polygon points="210,230 250,105 290,230" />
-        <polygon points="360,225 395,130 430,225" />
-        <polygon points="540,235 585,95 630,235" />
-        <polygon points="730,220 770,115 810,220" />
-        <polygon points="920,230 960,100 1000,230" />
-        <polygon points="1110,225 1150,125 1190,225" />
-        <polygon points="1290,235 1335,105 1380,235" />
-      </g>
-      <!-- Front frosted pine trees -->
-      <g fill="#0284c7" opacity="0.55">
-        <polygon points="20,280 70,135 120,280" />
-        <polygon points="150,280 195,155 240,280" />
-        <polygon points="440,280 495,125 550,280" />
-        <polygon points="650,280 700,150 750,280" />
-        <polygon points="830,280 885,120 940,280" />
-        <polygon points="1030,280 1080,145 1130,280" />
-        <polygon points="1210,280 1265,130 1320,280" />
-        <polygon points="1360,280 1410,150 1460,280" />
-      </g>
-      <!-- Snow ground -->
-      <path fill="#f0f9ff" d="M0,250 Q360,230 720,252 T1440,245 L1440,280 L0,280 Z" />
-    </svg>
-    <span class="snowflake s1">❄️</span>
-    <span class="snowflake s2">✻</span>
-    <span class="snowflake s3">❄️</span>
-    <span class="snowflake s4">❅</span>
-    <span class="snowflake s5">❄️</span>
-    <span class="snowflake s6">✻</span>
-    <span class="snowflake s7">❄️</span>
-    <span class="snowflake s8">❅</span>
-    <span class="snowflake s9">✻</span>
-    <span class="snowflake s10">❄️</span>
-    <span class="snowflake s11">❅</span>
-    <span class="snowflake s12">❄️</span>
-    <span class="snowflake s13">✻</span>
-    <span class="snowflake s14">❄️</span>
-  </div>
-
-  <!-- Midnight Car: Slow-Motion Highway Cruise + Tail-light Trails -->
-  <div class="car-scene" aria-hidden="true">
-    <div class="car-streak st1"></div>
-    <div class="car-streak st2"></div>
-    <div class="car-streak st3"></div>
-    <div class="car-road">
-      <div class="car-road-lines"></div>
-    </div>
-    <div class="cruising-car c1">🏎️</div>
-    <div class="cruising-car c2">🚗</div>
-  </div>
-
-  <!-- Warzone Ops: Slow-Motion Radar Sweep + Floating Embers -->
-  <div class="war-scene" aria-hidden="true">
-    <div class="war-radar">
-      <div class="war-radar-sweep"></div>
-    </div>
-    <span class="war-ember e1">✦</span>
-    <span class="war-ember e2">•</span>
-    <span class="war-ember e3">✦</span>
-    <span class="war-ember e4">•</span>
-    <span class="war-ember e5">✦</span>
-    <span class="war-ember e6">•</span>
-    <svg class="war-horizon" viewBox="0 0 1440 160" preserveAspectRatio="none">
-      <path fill="rgba(20, 32, 22, 0.85)" d="M0,120 L180,75 L340,105 L520,55 L740,95 L960,45 L1180,88 L1340,62 L1440,85 L1440,160 L0,160 Z" />
-    </svg>
-    <!-- Slow-motion fighting soldier silhouettes -->
-    <div class="war-battlefield">
-      <svg class="war-soldier left-soldier s-a" viewBox="0 0 64 64">
-        <circle cx="24" cy="14" r="6" />
-        <path d="M16,22 L32,22 L30,40 L36,58 L28,58 L24,44 L18,58 L11,58 L17,39 Z" />
-        <rect x="28" y="25" width="22" height="4" rx="1.5" />
-      </svg>
-      <svg class="war-soldier left-soldier s-b" viewBox="0 0 64 64">
-        <circle cx="24" cy="18" r="6" />
-        <path d="M15,26 L32,26 L33,42 L40,58 L32,58 L25,45 L16,58 L10,58 L16,41 Z" />
-        <rect x="28" y="29" width="20" height="4" rx="1.5" />
-      </svg>
-      <svg class="war-soldier right-soldier s-c" viewBox="0 0 64 64">
-        <circle cx="40" cy="14" r="6" />
-        <path d="M32,22 L48,22 L47,39 L53,58 L46,58 L40,44 L36,58 L28,58 L34,40 Z" />
-        <rect x="14" y="25" width="22" height="4" rx="1.5" />
-      </svg>
-      <svg class="war-soldier right-soldier s-d" viewBox="0 0 64 64">
-        <circle cx="40" cy="18" r="6" />
-        <path d="M32,26 L49,26 L48,41 L54,58 L48,58 L39,45 L32,58 L24,58 L31,42 Z" />
-        <rect x="16" y="29" width="20" height="4" rx="1.5" />
-      </svg>
-      <div class="war-tracer t-right tr-1"></div>
-      <div class="war-tracer t-left tr-2"></div>
-      <div class="war-tracer t-right tr-3"></div>
-      <div class="war-flash f1"></div>
-      <div class="war-flash f2"></div>
-    </div>
-  </div>
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
+  <!-- Canvas-Home Style Header & Horizontal Pill Navigation -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -186,35 +24,68 @@
         <div>
           <h1 class="brand-title">Spirit Store Tracker</h1>
           <p class="brand-subtitle">
+            <span id="topbar-date-label">Today</span>
+            <span>•</span>
             <span id="live-dot" class="live-dot" title="Live sync active"></span>
             <span id="live-label">Live Sync Connected</span>
           </p>
         </div>
       </div>
 
-      <div class="topbar-controls">
+      <nav class="topbar-controls canvas-pill-nav" aria-label="Primary Navigation">
         <div id="role-switch-wrap" class="role-switch" role="group" aria-label="View Mode">
-          <button id="role-student-btn" class="role-btn active" type="button">
+          <button id="role-student-btn" class="nav-pill role-btn active" type="button">
             🎒 Kid / Student
           </button>
-          <button id="role-parent-btn" class="role-btn" type="button">
+          <button id="role-parent-btn" class="nav-pill role-btn" type="button">
             🛡️ Adult / Parent
           </button>
         </div>
 
-        <button id="settings-open-btn" class="btn btn-glass btn-sm" type="button" aria-label="Open Settings Sidebar">
+        <button id="topbar-store-btn" class="nav-pill" type="button">
+          👩‍🏫 Spirit Store
+        </button>
+
+        <button id="bg-open-btn" class="nav-pill" type="button">
+          🖼️ Background
+        </button>
+
+        <button id="settings-open-btn" class="nav-pill" type="button" aria-label="Open Settings Sidebar">
           ⚙️ Settings
         </button>
+      </nav>
+    </div>
+
+  </header>
+
+  <!-- Custom Background Modal (matches Canvas extension Background modal) -->
+  <div id="bg-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Custom Background">
+    <div class="modal-card bg-modal-card">
+      <div class="modal-header">
+        <h3>Custom Background</h3>
+        <button id="bg-modal-close-btn" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="muted-text" style="margin-bottom:14px;font-size:0.86rem">
+        Upload any image or video (MP4, WebM, PNG, JPG, GIF) or paste a direct media URL.
+      </p>
+      <label class="bg-upload-dropzone" for="bg-file-input">
+        <span>Choose Image or Video File</span>
+        <input id="bg-file-input" type="file" accept="image/*,video/*" class="hidden" />
+      </label>
+      <div class="form-row" style="margin-top:12px">
+        <input id="bg-url-input" type="text" placeholder="Paste image or video URL..." />
+        <button id="bg-url-apply-btn" class="btn btn-primary btn-sm" type="button">Apply</button>
+      </div>
+      <div class="bg-blur-row">
+        <label for="bg-blur-slider">Background Blur</label>
+        <input id="bg-blur-slider" type="range" min="0" max="24" value="6" />
+        <span id="bg-blur-value" class="muted-text">6px</span>
+      </div>
+      <div style="text-align:center;margin-top:16px">
+        <button id="bg-reset-btn" class="btn btn-ghost btn-sm" type="button">Reset to Default</button>
       </div>
     </div>
-    <!-- Real Paint / Icing Drip SVG Edge (visible in Paint Drip & Ice Cream Drip themes) -->
-    <div class="drip-edge" aria-hidden="true">
-      <svg viewBox="0 0 1200 44" preserveAspectRatio="none">
-        <path class="drip-path-back" d="M0,0 L1200,0 L1200,14 C1160,14 1150,38 1125,38 C1100,38 1095,12 1065,12 C1030,12 1020,42 990,42 C960,42 955,16 920,16 C885,16 875,34 850,34 C825,34 815,10 780,10 C745,10 735,40 705,40 C675,40 665,14 630,14 C595,14 585,36 560,36 C535,36 525,12 490,12 C455,12 445,42 415,42 C385,42 375,16 340,16 C305,16 295,35 270,35 C245,35 235,11 200,11 C165,11 155,40 125,40 C95,40 85,14 50,14 C25,14 15,28 0,24 Z" />
-        <path class="drip-path-front" d="M0,0 L1200,0 L1200,8 C1175,8 1165,28 1142,28 C1120,28 1110,8 1080,8 C1050,8 1040,32 1012,32 C985,32 975,10 945,10 C910,10 900,26 875,26 C850,26 840,7 805,7 C770,7 760,31 730,31 C700,31 690,9 655,9 C620,9 610,27 585,27 C560,27 550,8 515,8 C480,8 470,32 440,32 C410,32 400,10 365,10 C330,10 320,26 295,26 C270,26 260,7 225,7 C190,7 180,30 150,30 C120,30 110,9 75,9 C45,9 30,22 0,18 Z" />
-      </svg>
-    </div>
-  </header>
+  </div>
 
   <!-- Settings Sidebar -->
   <div id="settings-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
@@ -226,21 +97,10 @@
 
     <div class="sidebar-content">
       <div class="sidebar-section">
-        <span class="eyebrow">🎨 Theme</span>
-        <div id="theme-grid" class="theme-grid">
-          <button class="theme-option-btn" data-theme="drippy" type="button">⚡ Drippy</button>
-          <button class="theme-option-btn" data-theme="comic" type="button">💥 Comic</button>
-          <button class="theme-option-btn" data-theme="icecream" type="button">🍦 Ice Cream</button>
-          <button class="theme-option-btn" data-theme="paint" type="button">🎨 Paint Drip</button>
-          <button class="theme-option-btn" data-theme="arcade" type="button">🎮 8-Bit Arcade</button>
-          <button class="theme-option-btn" data-theme="miami" type="button">🌊 Miami Vice</button>
-          <button class="theme-option-btn" data-theme="sakura" type="button">🌸 Sakura</button>
-          <button class="theme-option-btn" data-theme="slime" type="button">👽 Alien Slime</button>
-          <button class="theme-option-btn" data-theme="gold" type="button">🏆 24K Gold</button>
-          <button class="theme-option-btn" data-theme="frost" type="button">❄️ Frostbite</button>
-          <button class="theme-option-btn" data-theme="car" type="button">🏎️ Midnight Car</button>
-          <button class="theme-option-btn" data-theme="war" type="button">⚔️ Warzone Ops</button>
-        </div>
+        <span class="eyebrow">🖼️ Custom Background</span>
+        <button id="sidebar-bg-btn" class="btn btn-primary-soft btn-sm" type="button" style="width:100%">
+          🖼️ Change Background &amp; Blur
+        </button>
       </div>
 
       <div class="sidebar-section">
@@ -270,7 +130,7 @@
       </div>
 
       <div class="sidebar-section">
-        <span class="eyebrow">✨ Setup</span>
+        <span class="eyebrow">✨ Setup &amp; Tools</span>
         <button id="sidebar-rerun-setup-btn" class="btn btn-ghost btn-sm" type="button" style="width:100%">
           Re-run Welcome Setup
         </button>
@@ -294,11 +154,11 @@
         <div class="hero-icon">🏫</div>
         <h2>Welcome to Spirit Store Tracker!</h2>
         <p class="muted-text" style="margin-bottom:20px">
-          First, tell us who you are and pick how your screen should look.
+          First, tell us whether you are a Parent or a Kid.
         </p>
 
         <div class="welcome-step">
-          <span class="eyebrow">1. Are you a Parent or a Kid?</span>
+          <span class="eyebrow">Are you a Parent or a Kid?</span>
           <div class="welcome-role-grid">
             <button id="welcome-role-kid" class="welcome-role-card active" data-role="student" type="button">
               <span class="welcome-role-emoji">🎒</span>
@@ -310,24 +170,6 @@
               <strong>Parent / Adult</strong>
               <span class="muted-text">Manage budgets &amp; link students</span>
             </button>
-          </div>
-        </div>
-
-        <div class="welcome-step">
-          <span class="eyebrow">2. Decide what your screen looks like</span>
-          <div id="welcome-theme-grid" class="theme-grid">
-            <button class="theme-option-btn" data-theme="drippy" type="button">⚡ Drippy</button>
-            <button class="theme-option-btn" data-theme="comic" type="button">💥 Comic</button>
-            <button class="theme-option-btn" data-theme="icecream" type="button">🍦 Ice Cream</button>
-            <button class="theme-option-btn" data-theme="paint" type="button">🎨 Paint Drip</button>
-            <button class="theme-option-btn" data-theme="arcade" type="button">🎮 8-Bit Arcade</button>
-            <button class="theme-option-btn" data-theme="miami" type="button">🌊 Miami Vice</button>
-            <button class="theme-option-btn" data-theme="sakura" type="button">🌸 Sakura</button>
-            <button class="theme-option-btn" data-theme="slime" type="button">👽 Alien Slime</button>
-            <button class="theme-option-btn" data-theme="gold" type="button">🏆 24K Gold</button>
-            <button class="theme-option-btn" data-theme="frost" type="button">❄️ Frostbite</button>
-            <button class="theme-option-btn" data-theme="car" type="button">🏎️ Midnight Car</button>
-            <button class="theme-option-btn" data-theme="war" type="button">⚔️ Warzone Ops</button>
           </div>
         </div>
 
@@ -373,9 +215,9 @@
 
       <!-- Active Student Dashboard -->
       <div id="student-dashboard" class="hidden">
-        <div class="student-banner">
+        <div class="student-banner chip-bar">
           <div class="student-selector-wrap">
-            <label for="student-active-select" class="eyebrow">Shopping as</label>
+            <span class="eyebrow">Active Student</span>
             <div class="selector-actions">
               <select id="student-active-select" class="select-pill"></select>
               <button id="student-new-profile-btn" class="btn btn-ghost btn-sm" type="button">+ New Student</button>
@@ -383,10 +225,9 @@
           </div>
 
           <div class="banner-right">
-            <!-- Hidden Share Code with 10s Unhide Countdown -->
             <div class="share-code-box">
               <div class="share-code-meta">
-                <span class="eyebrow" style="margin-bottom:0">Parent Link Code</span>
+                <span class="eyebrow">Parent Link Code</span>
                 <div class="share-code-row">
                   <span id="student-share-code" class="share-code-digits masked">••••••</span>
                   <button id="unhide-code-btn" class="btn btn-xs btn-primary-soft" type="button">
@@ -401,8 +242,7 @@
                 </div>
               </div>
             </div>
-
-            <div id="student-status-pill" class="status-pill status-safe">On Track</div>
+            <span id="student-status-pill" class="status-pill status-safe">On Track</span>
           </div>
         </div>
 
@@ -415,8 +255,8 @@
         </div>
 
         <div class="grid-main">
-          <!-- Left Column: Daily & Monthly Budgets + Quick Add -->
           <div class="col-left">
+            <!-- Daily & Monthly Budget Cards -->
             <div class="budget-dual-grid">
               <!-- Daily Budget Card -->
               <div class="card budget-card">
@@ -436,11 +276,9 @@
                     <span id="daily-ring-pct" class="ring-pct">0%</span>
                   </div>
                 </div>
-
                 <div class="progress-track">
                   <div id="student-daily-bar" class="progress-fill"></div>
                 </div>
-
                 <div class="budget-stats two-col">
                   <div class="stat-box">
                     <span class="stat-label">Spent Today</span>
@@ -471,14 +309,12 @@
                     <span id="monthly-ring-pct" class="ring-pct">0%</span>
                   </div>
                 </div>
-
                 <div class="progress-track">
                   <div id="student-monthly-bar" class="progress-fill"></div>
                 </div>
-
                 <div class="budget-stats two-col">
                   <div class="stat-box">
-                    <span class="stat-label">Spent This Month</span>
+                    <span class="stat-label">Spent Month</span>
                     <span id="student-monthly-spent" class="stat-value">$0.00</span>
                   </div>
                   <div class="stat-box">
@@ -489,11 +325,15 @@
               </div>
             </div>
 
-            <!-- Quick Add Spirit Store Items -->
+            <p class="muted-text" style="font-size:0.8rem;margin-top:-10px;padding-left:4px">
+              Alert triggers at <strong id="student-warn-at">80%</strong> of either daily or monthly budget.
+            </p>
+
+            <!-- Quick-Add Catalog -->
             <div class="card">
               <div class="card-header">
                 <h2>Quick-Add Spirit Gear</h2>
-                <span class="muted-text">Alert triggers at <strong id="student-warn-at">80%</strong></span>
+                <span class="badge">Tap to Add</span>
               </div>
               <div id="catalog-grid" class="catalog-grid"></div>
 
@@ -520,15 +360,14 @@
                       required
                     />
                   </div>
-                  <button id="custom-add-btn" class="btn btn-primary" type="submit">Add</button>
+                  <button id="custom-add-btn" class="btn btn-primary" type="submit">+ Add</button>
                 </div>
               </form>
             </div>
           </div>
 
-          <!-- Right Column: Insights, Wish List & Purchase History -->
+          <!-- Right Column: Breakdown, Calendar, Purchase History & Suggestion Box -->
           <div class="col-right">
-            <!-- Category Spending Breakdown -->
             <div class="card insight-card">
               <div class="card-header">
                 <h2>📊 Spending Breakdown</h2>
@@ -538,7 +377,6 @@
               <div id="category-legend" class="category-legend"></div>
             </div>
 
-            <!-- Daily Spending Calendar -->
             <div class="card calendar-card">
               <div class="card-header cal-header">
                 <h2>📅 Daily Spending Calendar</h2>
@@ -556,7 +394,6 @@
               <div id="student-cal-day-details" class="cal-day-details muted-text">Tap any date to see what was bought that day.</div>
             </div>
 
-            <!-- Purchase History with Search & CSV Export -->
             <div class="card history-card">
               <div class="card-header">
                 <h2>Purchase History</h2>
@@ -566,7 +403,7 @@
                 </div>
               </div>
               <div class="history-filters">
-                <input id="history-search-input" type="text" placeholder="Search items..." />
+                <input id="history-search-input" type="text" placeholder="Search items or categories..." />
                 <select id="history-range-select" class="filter-select" aria-label="Filter timeframe">
                   <option value="all">All Time</option>
                   <option value="today">Today</option>
@@ -576,7 +413,6 @@
               <ul id="student-history-list" class="history-list"></ul>
             </div>
 
-            <!-- Suggestion Box -->
             <div class="card suggestion-card">
               <div class="card-header">
                 <h2>💡 Suggestion Box</h2>
