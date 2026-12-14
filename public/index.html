@@ -186,7 +186,7 @@
         <div class="hero-icon">🎒</div>
         <h2>Welcome to the Spirit Store!</h2>
         <p class="muted-text">
-          Create your student profile to track your daily &amp; monthly spending and get a private code to share with a parent for live updates.
+          Create your student profile to track your spending and get a private code to share with a parent so they can set your budgets.
         </p>
         <form id="student-onboarding-form" class="onboarding-form">
           <div class="form-grid-2">
@@ -197,16 +197,6 @@
             <div class="field">
               <label for="onboard-grade">Grade / Group</label>
               <input id="onboard-grade" type="text" placeholder="e.g. 7th Grade" maxlength="25" />
-            </div>
-          </div>
-          <div class="form-grid-2">
-            <div class="field">
-              <label for="onboard-daily">Starting Daily Budget ($)</label>
-              <input id="onboard-daily" type="number" step="0.50" min="1" value="20" required />
-            </div>
-            <div class="field">
-              <label for="onboard-monthly">Starting Monthly Budget ($)</label>
-              <input id="onboard-monthly" type="number" step="0.50" min="1" value="60" required />
             </div>
           </div>
           <button class="btn btn-primary btn-lg" type="submit">Create My Profile &amp; Get Code</button>
@@ -366,63 +356,76 @@
             </div>
           </div>
 
-          <!-- Right Column: Breakdown, Calendar, Purchase History & Suggestion Box -->
+          <!-- Right Column: Clean Tabbed Activity Card -->
           <div class="col-right">
-            <div class="card insight-card">
-              <div class="card-header">
-                <h2>📊 Spending Breakdown</h2>
-                <span id="student-total-spent-badge" class="badge">$0.00 total</span>
+            <div class="card tabbed-card">
+              <div class="tab-bar" role="tablist" aria-label="Student Activity Tabs">
+                <button class="tab-btn active" data-student-tab="history" type="button" role="tab" aria-selected="true">🧾 History</button>
+                <button class="tab-btn" data-student-tab="calendar" type="button" role="tab" aria-selected="false">📅 Calendar</button>
+                <button class="tab-btn" data-student-tab="breakdown" type="button" role="tab" aria-selected="false">📊 Breakdown</button>
+                <button class="tab-btn" data-student-tab="suggest" type="button" role="tab" aria-selected="false">💡 Ideas</button>
               </div>
-              <div id="category-bar" class="category-bar"></div>
-              <div id="category-legend" class="category-legend"></div>
-            </div>
 
-            <div class="card calendar-card">
-              <div class="card-header cal-header">
-                <h2>📅 Daily Spending Calendar</h2>
-                <div class="cal-nav">
-                  <button id="calendar-prev-btn" class="btn btn-ghost btn-xs" type="button" aria-label="Previous month">◀</button>
-                  <span id="calendar-month-label" class="cal-month-label">Month</span>
-                  <button id="calendar-next-btn" class="btn btn-ghost btn-xs" type="button" aria-label="Next month">▶</button>
-                  <button id="calendar-clear-day-btn" class="btn btn-primary-soft btn-xs hidden" type="button">All Days</button>
+              <!-- Tab: History -->
+              <div id="student-tab-history" class="tab-panel active">
+                <div class="card-header">
+                  <h2>Purchase History</h2>
+                  <div class="history-header-actions">
+                    <span id="student-purchase-count" class="badge">0 items</span>
+                    <button id="export-csv-btn" class="btn btn-ghost btn-xs" type="button" title="Download CSV Receipt">⬇ CSV</button>
+                  </div>
                 </div>
-              </div>
-              <div class="cal-weekdays" aria-hidden="true">
-                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
-              </div>
-              <div id="student-calendar-grid" class="cal-grid"></div>
-              <div id="student-cal-day-details" class="cal-day-details muted-text">Tap any date to see what was bought that day.</div>
-            </div>
-
-            <div class="card history-card">
-              <div class="card-header">
-                <h2>Purchase History</h2>
-                <div class="history-header-actions">
-                  <span id="student-purchase-count" class="badge">0 items</span>
-                  <button id="export-csv-btn" class="btn btn-ghost btn-xs" type="button" title="Download CSV Receipt">⬇ CSV</button>
+                <div class="history-filters">
+                  <input id="history-search-input" type="text" placeholder="Search items or categories..." />
+                  <select id="history-range-select" class="filter-select" aria-label="Filter timeframe">
+                    <option value="all">All Time</option>
+                    <option value="today">Today</option>
+                    <option value="month">This Month</option>
+                  </select>
                 </div>
+                <ul id="student-history-list" class="history-list"></ul>
               </div>
-              <div class="history-filters">
-                <input id="history-search-input" type="text" placeholder="Search items or categories..." />
-                <select id="history-range-select" class="filter-select" aria-label="Filter timeframe">
-                  <option value="all">All Time</option>
-                  <option value="today">Today</option>
-                  <option value="month">This Month</option>
-                </select>
-              </div>
-              <ul id="student-history-list" class="history-list"></ul>
-            </div>
 
-            <div class="card suggestion-card">
-              <div class="card-header">
-                <h2>💡 Suggestion Box</h2>
-                <span id="student-suggestion-count" class="badge">0 sent</span>
+              <!-- Tab: Calendar -->
+              <div id="student-tab-calendar" class="tab-panel">
+                <div class="card-header cal-header">
+                  <h2>Daily Spending Calendar</h2>
+                  <div class="cal-nav">
+                    <button id="calendar-prev-btn" class="btn btn-ghost btn-xs" type="button" aria-label="Previous month">◀</button>
+                    <span id="calendar-month-label" class="cal-month-label">Month</span>
+                    <button id="calendar-next-btn" class="btn btn-ghost btn-xs" type="button" aria-label="Next month">▶</button>
+                    <button id="calendar-clear-day-btn" class="btn btn-primary-soft btn-xs hidden" type="button">All Days</button>
+                  </div>
+                </div>
+                <div class="cal-weekdays" aria-hidden="true">
+                  <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div id="student-calendar-grid" class="cal-grid"></div>
+                <div id="student-cal-day-details" class="cal-day-details muted-text">Tap any date to see what was bought that day.</div>
               </div>
-              <form id="student-suggestion-form" class="form-row suggestion-form">
-                <input id="student-suggestion-input" type="text" placeholder="Suggest an item or idea..." required maxlength="120" />
-                <button class="btn btn-primary btn-sm" type="submit">Send</button>
-              </form>
-              <p class="muted-text" style="font-size:0.78rem;margin-top:8px">Suggestions are sent privately to the developer.</p>
+
+              <!-- Tab: Breakdown -->
+              <div id="student-tab-breakdown" class="tab-panel">
+                <div class="card-header">
+                  <h2>Spending Breakdown</h2>
+                  <span id="student-total-spent-badge" class="badge">$0.00 total</span>
+                </div>
+                <div id="category-bar" class="category-bar"></div>
+                <div id="category-legend" class="category-legend"></div>
+              </div>
+
+              <!-- Tab: Suggestions -->
+              <div id="student-tab-suggest" class="tab-panel">
+                <div class="card-header">
+                  <h2>Suggestion Box</h2>
+                  <span id="student-suggestion-count" class="badge">0 sent</span>
+                </div>
+                <form id="student-suggestion-form" class="form-row suggestion-form">
+                  <input id="student-suggestion-input" type="text" placeholder="Suggest an item or idea..." required maxlength="120" />
+                  <button class="btn btn-primary btn-sm" type="submit">Send</button>
+                </form>
+                <p class="muted-text" style="font-size:0.8rem;margin-top:10px">Suggestions are sent privately to the developer.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -512,9 +515,14 @@
               <span class="eyebrow">Live Budget Editor</span>
               <h2 id="editor-student-name">Editing Student</h2>
             </div>
-            <button id="editor-freeze-btn" class="btn btn-sm btn-warning-outline" type="button">
-              ❄️ Freeze Spending
-            </button>
+            <div class="history-header-actions">
+              <button id="editor-freeze-btn" class="btn btn-sm btn-warning-outline" type="button">
+                ❄️ Freeze Spending
+              </button>
+              <button id="editor-unlink-btn" class="btn btn-danger-ghost btn-sm" type="button" title="Unlink student from this device">
+                Unlink
+              </button>
+            </div>
           </div>
 
           <form id="parent-edit-form" class="editor-form">
@@ -538,38 +546,49 @@
           </form>
 
           <div class="quick-adjust-row">
-            <span class="muted-text">Quick Adjust:</span>
-            <button class="btn btn-ghost btn-xs adjust-btn" data-target="daily" data-delta="5" type="button">+$5 Daily</button>
-            <button class="btn btn-ghost btn-xs adjust-btn" data-target="daily" data-delta="-5" type="button">-$5 Daily</button>
-            <button class="btn btn-ghost btn-xs adjust-btn" data-target="monthly" data-delta="10" type="button">+$10 Monthly</button>
-            <button class="btn btn-ghost btn-xs adjust-btn" data-target="monthly" data-delta="-10" type="button">-$10 Monthly</button>
-            <button id="parent-bonus-btn" class="btn btn-primary-soft btn-xs" type="button">🎁 Send Bonus</button>
+            <span class="muted-text">Presets:</span>
+            <button class="btn btn-primary-soft btn-xs preset-budget-btn" data-daily="10" data-monthly="30" type="button">$10 / $30</button>
+            <button class="btn btn-primary-soft btn-xs preset-budget-btn" data-daily="20" data-monthly="60" type="button">$20 / $60</button>
+            <button class="btn btn-primary-soft btn-xs preset-budget-btn" data-daily="30" data-monthly="100" type="button">$30 / $100</button>
+            <span class="muted-text" style="margin-left:6px">Adjust:</span>
+            <button class="btn btn-ghost btn-xs adjust-btn" data-target="daily" data-delta="5" type="button">+$5 Day</button>
+            <button class="btn btn-ghost btn-xs adjust-btn" data-target="daily" data-delta="-5" type="button">-$5 Day</button>
+            <button class="btn btn-ghost btn-xs adjust-btn" data-target="monthly" data-delta="10" type="button">+$10 Mo</button>
+            <button class="btn btn-ghost btn-xs adjust-btn" data-target="monthly" data-delta="-10" type="button">-$10 Mo</button>
+            <button id="parent-bonus-btn" class="btn btn-primary-soft btn-xs" type="button">🎁 Bonus</button>
           </div>
 
           <hr class="divider" />
 
-          <div class="card-header cal-header">
-            <h3>📅 Student's Daily Spending Calendar</h3>
-            <div class="cal-nav">
-              <button id="parent-calendar-prev-btn" class="btn btn-ghost btn-xs" type="button" aria-label="Previous month">◀</button>
-              <span id="parent-calendar-month-label" class="cal-month-label">Month</span>
-              <button id="parent-calendar-next-btn" class="btn btn-ghost btn-xs" type="button" aria-label="Next month">▶</button>
-              <button id="parent-calendar-clear-day-btn" class="btn btn-primary-soft btn-xs hidden" type="button">All Days</button>
+          <div class="tab-bar" role="tablist" aria-label="Parent Student Activity Tabs">
+            <button class="tab-btn active" data-parent-tab="purchases" type="button" role="tab" aria-selected="true">🧾 Live Purchases</button>
+            <button class="tab-btn" data-parent-tab="calendar" type="button" role="tab" aria-selected="false">📅 Spending Calendar</button>
+          </div>
+
+          <div id="parent-tab-purchases" class="tab-panel active">
+            <div class="card-header">
+              <h3>Student's Live Purchases</h3>
+              <span id="parent-purchase-count" class="badge">0 items</span>
             </div>
+            <ul id="parent-history-list" class="history-list"></ul>
           </div>
-          <div class="cal-weekdays" aria-hidden="true">
-            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
-          </div>
-          <div id="parent-calendar-grid" class="cal-grid"></div>
-          <div id="parent-cal-day-details" class="cal-day-details muted-text">Tap any date to see what the student bought that day.</div>
 
-          <hr class="divider" />
-
-          <div class="card-header">
-            <h3>Student's Live Purchases</h3>
-            <span id="parent-purchase-count" class="badge">0 items</span>
+          <div id="parent-tab-calendar" class="tab-panel">
+            <div class="card-header cal-header">
+              <h3>Student's Daily Spending Calendar</h3>
+              <div class="cal-nav">
+                <button id="parent-calendar-prev-btn" class="btn btn-ghost btn-xs" type="button" aria-label="Previous month">◀</button>
+                <span id="parent-calendar-month-label" class="cal-month-label">Month</span>
+                <button id="parent-calendar-next-btn" class="btn btn-ghost btn-xs" type="button" aria-label="Next month">▶</button>
+                <button id="parent-calendar-clear-day-btn" class="btn btn-primary-soft btn-xs hidden" type="button">All Days</button>
+              </div>
+            </div>
+            <div class="cal-weekdays" aria-hidden="true">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div id="parent-calendar-grid" class="cal-grid"></div>
+            <div id="parent-cal-day-details" class="cal-day-details muted-text">Tap any date to see what the student bought that day.</div>
           </div>
-          <ul id="parent-history-list" class="history-list"></ul>
         </div>
 
         <!-- Parent Suggestion Box -->

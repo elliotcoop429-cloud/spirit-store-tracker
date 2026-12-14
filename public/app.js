@@ -323,8 +323,6 @@ const studentEmptyOnboarding = document.getElementById('student-empty-onboarding
 const studentOnboardingForm = document.getElementById('student-onboarding-form');
 const onboardName = document.getElementById('onboard-name');
 const onboardGrade = document.getElementById('onboard-grade');
-const onboardDaily = document.getElementById('onboard-daily');
-const onboardMonthly = document.getElementById('onboard-monthly');
 const studentDashboard = document.getElementById('student-dashboard');
 
 const studentActiveSelect = document.getElementById('student-active-select');
@@ -400,6 +398,7 @@ const parentStudentsGrid = document.getElementById('parent-students-grid');
 const parentEditorCard = document.getElementById('parent-editor-card');
 const editorStudentName = document.getElementById('editor-student-name');
 const editorFreezeBtn = document.getElementById('editor-freeze-btn');
+const editorUnlinkBtn = document.getElementById('editor-unlink-btn');
 const parentEditForm = document.getElementById('parent-edit-form');
 const editDailyBudgetInput = document.getElementById('edit-daily-budget');
 const editMonthlyBudgetInput = document.getElementById('edit-monthly-budget');
@@ -462,8 +461,8 @@ function normalizeStudent(s) {
   return {
     ...s,
     shareCode: s.shareCode || generateShareCode(),
-    dailyBudget: s.dailyBudget !== undefined ? Number(s.dailyBudget) : 20,
-    monthlyBudget: s.monthlyBudget !== undefined ? Number(s.monthlyBudget) : 60
+    dailyBudget: s.dailyBudget !== undefined ? Number(s.dailyBudget) : 0,
+    monthlyBudget: s.monthlyBudget !== undefined ? Number(s.monthlyBudget) : 0
   };
 }
 
@@ -482,6 +481,7 @@ function getStudentStats(rawStudent) {
 
   const dailyBudget = Number(student.dailyBudget || 0);
   const monthlyBudget = Number(student.monthlyBudget || 0);
+  const needsBudget = dailyBudget <= 0 && monthlyBudget <= 0;
   const warnPct = Number(student.warnThresholdPct || 80);
 
   const dailyRemaining = dailyBudget - dailySpent;
@@ -492,6 +492,7 @@ function getStudentStats(rawStudent) {
 
   const getLevel = (rem, pct) => {
     if (student.frozen) return 'frozen';
+    if (needsBudget) return 'safe';
     if (rem < 0 || pct >= 100) return 'over';
     if (pct >= warnPct) return 'warn';
     return 'safe';
@@ -506,6 +507,7 @@ function getStudentStats(rawStudent) {
   return {
     daily: { spent: dailySpent, limit: dailyBudget, remaining: dailyRemaining, pct: dailyPct, level: dailyLevel },
     monthly: { spent: monthlySpent, limit: monthlyBudget, remaining: monthlyRemaining, pct: monthlyPct, level: monthlyLevel },
+    needsBudget,
     warnPct,
     level: overallLevel
   };
@@ -1011,7 +1013,7 @@ sidebarRoleParentBtn.addEventListener('click', () => {
 lockBackKidBtn.addEventListener('click', () => setRole('student'));
 
 // Student Creation & Actions
-function createStudentProfile(name, grade, dailyBudget, monthlyBudget) {
+function createStudentProfile(name, grade) {
   const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString(36).slice(-4);
   const shareCode = generateShareCode();
   const newStudent = {
@@ -1019,8 +1021,8 @@ function createStudentProfile(name, grade, dailyBudget, monthlyBudget) {
     name: name.trim(),
     grade: grade.trim() || 'Student',
     shareCode,
-    dailyBudget: Math.max(0, Number(dailyBudget) || 20),
-    monthlyBudget: Math.max(0, Number(monthlyBudget) || 60),
+    dailyBudget: 0,
+    monthlyBudget: 0,
     warnThresholdPct: 80,
     frozen: false,
     purchases: []
@@ -1041,12 +1043,12 @@ function createStudentProfile(name, grade, dailyBudget, monthlyBudget) {
     }
   });
   hideShareCode();
-  showToast('Profile Created!', `Click "Unhide (10s)" to view your parent link code.`, 'success');
+  showToast('Profile Created!', 'Share your 6-digit link code with a parent so they can set your budget.', 'success');
 }
 
 studentOnboardingForm.addEventListener('submit', (e) => {
   e.preventDefault();
-  createStudentProfile(onboardName.value, onboardGrade.value, onboardDaily.value, onboardMonthly.value);
+  createStudentProfile(onboardName.value, onboardGrade.value);
   studentOnboardingForm.reset();
 });
 
@@ -1054,6 +1056,7 @@ studentNewProfileBtn.addEventListener('click', () => {
   openModal(
     'Create Another Student',
     `
+      <p class="muted-text" style="margin-bottom:12px;font-size:0.86rem">A parent will set this student's daily &amp; monthly budgets using their link code.</p>
       <div class="field">
         <label for="new-stu-name">Student Name</label>
         <input id="new-stu-name" type="text" placeholder="e.g. Jordan" required maxlength="30" />
@@ -1062,22 +1065,12 @@ studentNewProfileBtn.addEventListener('click', () => {
         <label for="new-stu-grade">Grade / Group</label>
         <input id="new-stu-grade" type="text" placeholder="e.g. 6th Grade" maxlength="25" />
       </div>
-      <div class="field">
-        <label for="new-stu-daily">Starting Daily Budget ($)</label>
-        <input id="new-stu-daily" type="number" step="0.50" min="1" value="20" required />
-      </div>
-      <div class="field">
-        <label for="new-stu-monthly">Starting Monthly Budget ($)</label>
-        <input id="new-stu-monthly" type="number" step="0.50" min="1" value="60" required />
-      </div>
     `,
     () => {
       const name = document.getElementById('new-stu-name').value.trim();
       const grade = document.getElementById('new-stu-grade').value.trim() || 'Student';
-      const daily = document.getElementById('new-stu-daily').value;
-      const monthly = document.getElementById('new-stu-monthly').value;
       if (!name) return;
-      createStudentProfile(name, grade, daily, monthly);
+      createStudentProfile(name, grade);
     }
   );
 });
@@ -1132,6 +1125,10 @@ function addPurchaseForStudent(studentId, name, price, category = 'Custom') {
 function addPurchase(name, price, category = 'Custom') {
   const student = getActiveStudent();
   if (!student) return;
+  if (Number(student.dailyBudget || 0) <= 0 && Number(student.monthlyBudget || 0) <= 0) {
+    showToast('Waiting for Parent Budget', 'Ask a parent to enter your link code and set your budget first.', 'warn');
+    return;
+  }
   addPurchaseForStudent(student.id, name, price, category);
 }
 
@@ -1277,6 +1274,65 @@ editorFreezeBtn.addEventListener('click', () => {
     `${student.name} ${frozen ? 'cannot' : 'can now'} add purchases.`,
     frozen ? 'warn' : 'success'
   );
+});
+
+document.querySelectorAll('.preset-budget-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const student = appState.students[selectedParentStudentId];
+    if (!student) return;
+    const dailyBudget = Number(btn.dataset.daily);
+    const monthlyBudget = Number(btn.dataset.monthly);
+    pushState({
+      ...appState,
+      students: {
+        ...appState.students,
+        [student.id]: { ...student, dailyBudget, monthlyBudget }
+      }
+    });
+    showToast('Budget Preset Applied', `${student.name}: ${fmtMoney(dailyBudget)}/day • ${fmtMoney(monthlyBudget)}/mo`, 'success');
+  });
+});
+
+if (editorUnlinkBtn) {
+  editorUnlinkBtn.addEventListener('click', () => {
+    const student = appState.students[selectedParentStudentId];
+    if (!student) return;
+    linkedStudentIds = linkedStudentIds.filter((id) => id !== student.id);
+    localStorage.setItem(LINKED_STUDENTS_KEY, JSON.stringify(linkedStudentIds));
+    selectedParentStudentId = linkedStudentIds[0] || null;
+    showToast('Student Unlinked', `Removed ${student.name} from this parent device.`, 'info');
+    renderParentView();
+  });
+}
+
+document.querySelectorAll('[data-student-tab]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.studentTab;
+    document.querySelectorAll('[data-student-tab]').forEach((b) => {
+      const active = b.dataset.studentTab === target;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    ['history', 'calendar', 'breakdown', 'suggest'].forEach((name) => {
+      const panel = document.getElementById(`student-tab-${name}`);
+      if (panel) panel.classList.toggle('active', name === target);
+    });
+  });
+});
+
+document.querySelectorAll('[data-parent-tab]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.parentTab;
+    document.querySelectorAll('[data-parent-tab]').forEach((b) => {
+      const active = b.dataset.parentTab === target;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    ['purchases', 'calendar'].forEach((name) => {
+      const panel = document.getElementById(`parent-tab-${name}`);
+      if (panel) panel.classList.toggle('active', name === target);
+    });
+  });
 });
 
 parentBonusBtn.addEventListener('click', () => {
@@ -1703,10 +1759,12 @@ function renderStudentView() {
 
   studentWarnAtEl.textContent = `${stats.warnPct}%`;
 
-  studentStatusPill.className = `status-pill status-${stats.level}`;
+  studentStatusPill.className = `status-pill status-${stats.needsBudget && !student.frozen ? 'warn' : stats.level}`;
   studentStatusPill.textContent =
     stats.level === 'frozen'
       ? '❄️ Spending Frozen'
+      : stats.needsBudget
+      ? '⏳ Waiting for Parent'
       : stats.level === 'over'
       ? '🚨 Over Budget'
       : stats.level === 'warn'
@@ -1718,6 +1776,11 @@ function renderStudentView() {
     alertBannerIcon.textContent = '❄️';
     alertBannerTitle.textContent = 'Spending paused by Parent';
     alertBannerMsg.textContent = 'Your parent temporarily froze Spirit Store purchases.';
+  } else if (stats.needsBudget) {
+    alertBanner.className = 'alert-banner warn';
+    alertBannerIcon.textContent = '⏳';
+    alertBannerTitle.textContent = 'Waiting for Parent Budget';
+    alertBannerMsg.textContent = 'Click Unhide (10s) above and share your 6-digit code with a parent so they can set your budgets.';
   } else if (stats.level === 'over') {
     const overParts = [];
     if (stats.daily.level === 'over') overParts.push(`Daily (${fmtMoney(Math.abs(stats.daily.remaining))} over)`);
@@ -1738,8 +1801,9 @@ function renderStudentView() {
     alertBanner.className = 'alert-banner hidden';
   }
 
-  customAddBtn.disabled = student.frozen;
-  renderCatalog(student.frozen);
+  const purchaseBlocked = Boolean(student.frozen || stats.needsBudget);
+  customAddBtn.disabled = purchaseBlocked;
+  renderCatalog(purchaseBlocked);
   renderCategoryBreakdown(student);
 
   calendarClearDayBtn.classList.toggle('hidden', !selectedCalendarDayKey);
